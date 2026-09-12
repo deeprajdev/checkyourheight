@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How rare is your height?</title>
+<style>
+  :root {
+    --bg: #f8f8f8;
+    --surface: #ffffff;
+    --ink: #0a0a0a;
+    --muted: #606060;
+    --line: #161616;
+    --mono-soft: #e8e8e8;
+    --paper: #fbfbfb;
+    --shadow: rgba(0,0,0,0.2);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background:
+      radial-gradient(circle at 50% 14%, transparent 0 48%, rgba(0,0,0,0.05) 48% 49%, transparent 49%),
+      radial-gradient(circle, rgba(0,0,0,0.16) 1px, transparent 1px),
+      repeating-linear-gradient(115deg, transparent, transparent 18px, rgba(0,0,0,0.035) 19px),
+      var(--bg);
+    background-size: auto, 9px 9px, auto, auto;
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.28;
+    background:
+      repeating-conic-gradient(from 250deg at 50% 30%, transparent 0 5deg, rgba(0,0,0,0.14) 6deg 7deg, transparent 8deg 12deg);
+    animation: speedSweep 5s steps(12) infinite;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+    background-image:
+      linear-gradient(rgba(0,0,0,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 100% 5px, 5px 100%;
+    mix-blend-mode: multiply;
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 28px 22px 70px;
+    animation: pageDrop 520ms cubic-bezier(.2,.9,.18,1) both;
+  }
+ 
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .brand { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.14em; margin-bottom: 0; text-transform: uppercase; }
+
+  .sound-toggle {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 8px 14px;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .sound-toggle.active {
+    background: var(--ink);
+    color: var(--paper);
+  }
+ 
+  .measurement-scene {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    margin: 0 0 20px 0;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--ink);
+    padding: 8px;
+    animation: panelKick 700ms cubic-bezier(.2,.9,.18,1) both;
+  }
+
+  .measurement-scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 12px, rgba(0,0,0,0.1) 13px 14px),
+      radial-gradient(circle at 70% 30%, rgba(0,0,0,0.18) 1px, transparent 2px);
+    background-size: auto, 8px 8px;
+    opacity: 0.36;
+    animation: tonePulse 1.8s steps(2) infinite;
+  }
+
+  .measurement-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--paper);
+  }
+
+  .scene-frame {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .scene-grid {
+    stroke: var(--ink);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+    fill: none;
+  }
+
+  .scene-head {
+    fill: var(--paper);
+    stroke: var(--ink);
+    stroke-width: 3;
+    transform-origin: 250px 92px;
+    animation: headBob 2s ease-in-out infinite;
+  }
+
+  .scene-person {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    animation: sketchJitter 900ms steps(2) infinite;
+  }
+
+  .scene-ruler {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  .scene-text {
+    fill: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 0.08em;
+  }
+ 
+  .brand { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.14em; margin-bottom: 44px; text-transform: uppercase; }
+ 
+  h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(44px, 8vw, 56px);
+    font-weight: 900;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+    margin: 0 0 18px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 var(--mono-soft);
+    animation: slamTitle 640ms cubic-bezier(.16,1,.3,1) 120ms both;
+  }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 32px; max-width: 40ch; font-weight: 600; }
+ 
+  /* ---- input card ---- */
+  .input-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 3px solid var(--line);
+    border-radius: 0;
+    padding: 26px 26px 28px;
+    box-shadow: 7px 7px 0 var(--ink);
+    transform: rotate(-0.2deg);
+    animation: panelKick 680ms cubic-bezier(.2,.9,.18,1) 180ms both;
+  }
+
+  .hero-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .manga-kicker {
+    font-family: 'Sora', sans-serif;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    display: inline-block;
+  }
+
+  .hero-code {
+    font-family: 'Sora', sans-serif;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 2px solid var(--ink);
+    padding: 6px 10px;
+    background: var(--paper);
+    box-shadow: 3px 3px 0 var(--ink);
+    white-space: nowrap;
+  }
+
+  .input-card::before,
+  .stat-card::before,
+  .pop-card::before,
+  .crowd-panel::before,
+  .share-panel::before,
+  .growth-tips::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(0,0,0,0.18) 1px, transparent 1.5px);
+    background-size: 7px 7px;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+  }
+ 
+  .seg {
+    display: flex;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0;
+    padding: 4px;
+    margin-bottom: 24px;
+  }
+  .seg button {
+    flex: 1;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 9px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--muted);
+    border-radius: 0;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .seg button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--paper); }
+ 
+  .slider-block { margin-bottom: 24px; }
+  .slider-readout {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 40px;
+    margin-bottom: 14px;
+  }
+  .slider-readout.pop { animation: numberPop 180ms steps(2); }
+  .slider-readout .unit { font-size: 15px; font-weight: 600; color: var(--muted); }
+ 
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 8px);
+    border-radius: 0;
+    margin: 0;
+    outline: 1px solid var(--line);
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 23px;
+    height: 23px;
+    border-radius: 0;
+    background: var(--ink);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink);
+    cursor: pointer;
+    margin-top: -7px;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 23px; height: 23px; border-radius: 0;
+    background: var(--ink); border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink); cursor: pointer;
+  }
+  .ticks { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 800; }
+ 
+  .field { margin-bottom: 4px; }
+  .field label { display: block; font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--line);
+    border-radius: 0;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+  }
+ 
+  .go {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    font-size: 15px;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    box-shadow: 4px 4px 0 var(--mono-soft);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .go:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--mono-soft); }
+  .go:active { transform: scale(0.99); }
+ 
+  /* ---- results ---- */
+  #results { display: none; margin-top: 40px; }
+  #results.show { display: block; animation: resultsBurst 520ms cubic-bezier(.16,1,.3,1) both; }
+ 
+  .stat-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 30px 26px;
+    margin-bottom: 28px;
+    box-shadow: 7px 7px 0 var(--mono-soft);
+  }
+  .stat-card::before {
+    opacity: 0.22;
+    background:
+      radial-gradient(circle, rgba(255,255,255,0.34) 1px, transparent 1.5px),
+      repeating-linear-gradient(145deg, transparent 0 18px, rgba(255,255,255,0.13) 19px 20px);
+  }
+  .stat-card > * { position: relative; z-index: 1; }
+  .input-card > *,
+  .pop-card > *,
+  .crowd-panel > *,
+  .share-panel > *,
+  .growth-tips > * { position: relative; z-index: 1; }
+  .stat-tag { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: var(--paper); text-transform: uppercase; margin-bottom: 8px; }
+  .stat-big { font-family: 'Sora', sans-serif; font-size: 46px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+  .stat-sub { font-size: 14px; color: var(--paper); margin-top: 8px; font-weight: 700; }
+  .stat-metrics { display: flex; gap: 28px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--paper); flex-wrap: wrap; }
+  .stat-metrics .m .k { font-size: 11px; color: var(--paper); margin-bottom: 3px; font-weight: 900; text-transform: uppercase; }
+  .stat-metrics .m .v { font-family: 'Sora', sans-serif; font-size: 18px; font-weight: 900; }
+ 
+  h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .h2-sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; font-weight: 700; }
+ 
+  .bars { margin-bottom: 32px; }
+  .bar-row { margin-bottom: 16px; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
+  .bar-label .name { font-weight: 900; color: var(--ink); }
+  .bar-label .tag { color: var(--muted); font-weight: 700; }
+  .bar-label .val { font-weight: 900; font-family: 'Sora', sans-serif; }
+  .bar-track { height: 10px; background: var(--mono-soft); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 0; background: var(--ink); transform-origin: left; animation: growBar 720ms cubic-bezier(.16,1,.3,1) both; }
+  .bar-fill.you { background: var(--ink); box-shadow: inset 0 0 0 2px var(--paper); }
+ 
+  .pop-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    padding: 22px 24px;
+    margin-bottom: 32px;
+    box-shadow: 5px 5px 0 var(--shadow);
+  }
+  .pop-card .q { font-size: 13.5px; font-weight: 900; margin-bottom: 10px; text-transform: uppercase; }
+  .pop-card .n { font-family: 'Sora', sans-serif; font-size: 30px; font-weight: 900; }
+  .pop-card .n span { font-size: 14px; font-weight: 800; color: var(--muted); margin-left: 4px; }
+  .pop-card .note { font-size: 12px; color: var(--muted); margin-top: 6px; font-weight: 700; }
+
+  .crowd-panel {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    background: var(--surface);
+    box-shadow: 7px 7px 0 var(--ink);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .crowd-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .crowd-sub {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 16px;
+  }
+  .crowd-stage {
+    position: relative;
+    height: 190px;
+    border: 3px solid var(--ink);
+    background:
+      radial-gradient(circle at 70% 20%, rgba(0,0,0,0.08) 1px, transparent 1px),
+      repeating-linear-gradient(0deg, transparent 0 15px, rgba(0,0,0,0.08) 16px),
+      linear-gradient(180deg, var(--paper) 0 62%, var(--mono-soft) 62% 100%);
+    background-size: 10px 10px, auto, auto;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .crowd-stage::before {
+    content: "";
+    position: absolute;
+    inset: 8px 16px auto;
+    height: 30px;
+    border: 2px solid var(--ink);
+    background: var(--surface);
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .crowd-stage::after {
+    content: "PLATFORM 09";
+    position: absolute;
+    top: 16px;
+    left: 34px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+  }
+  .crowd-stage-grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 44px;
+    bottom: 30px;
+    border-top: 2px dashed var(--ink);
+    border-bottom: 2px dashed var(--ink);
+  }
+  .crowd-silhouettes {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 13px;
+    min-height: 120px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: center;
+    gap: 4px;
+    z-index: 2;
+  }
+  .crowd-silhouette {
+    width: 10px;
+    height: var(--h, 30px);
+    background: var(--ink);
+    border-radius: 10px 10px 1px 1px;
+    opacity: 0.88;
+    transform-origin: bottom center;
+    transform: scaleY(0.85);
+    transition: transform 320ms ease, filter 320ms ease, opacity 320ms ease;
+    animation: crowdRise 520ms cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .crowd-silhouette::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .crowd-silhouette.match {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
+    opacity: 1;
+    filter: invert(1);
+  }
+  .crowd-silhouette:nth-child(3n) {
+    height: var(--h, 34px);
+  }
+  .platform-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    height: 4px;
+    background: var(--ink);
+    box-shadow: 0 10px 0 var(--ink);
+  }
+  .crowd-rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    height: 4px;
+    background: var(--ink);
+    box-shadow: 0 12px 0 var(--ink);
+  }
+  .crowd-people {
+    position: absolute;
+    inset: 52px 12px 26px;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    align-items: end;
+    gap: 4px;
+  }
+  .person-mark {
+    position: relative;
+    justify-self: center;
+    width: 10px;
+    height: var(--h, 42px);
+    background: var(--ink);
+    transform: translateY(24px) scaleY(0.45);
+    opacity: 0;
+    animation: crowdRise 520ms cubic-bezier(.16,1,.3,1) forwards;
+    animation-delay: var(--d, 0ms);
+  }
+  .person-mark::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -10px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    transform: translateX(-50%);
+  }
+  .person-mark.match {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    box-shadow: 0 0 0 4px var(--paper), 0 0 0 7px var(--ink);
+    animation-name: crowdRise, matchFlash;
+    animation-duration: 520ms, 820ms;
+    animation-delay: var(--d, 0ms), 540ms;
+    animation-iteration-count: 1, infinite;
+  }
+  .person-mark.you {
+    width: 14px;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--ink);
+  }
+  .crowd-control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .crowd-control .crowd-slider-wrap {
+    flex: 1;
+  }
+  .crowd-control input[type='range'] {
+    width: 100%;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 8px);
+    border-radius: 0;
+    outline: 1px solid var(--line);
+    margin: 0;
+  }
+  .crowd-control input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink);
+    cursor: pointer;
+    margin-top: -9px;
+  }
+  .crowd-control input[type='range']::-moz-range-thumb {
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--ink); border: 3px solid var(--paper);
+    box-shadow: 0 0 0 2px var(--ink); cursor: pointer;
+  }
+  .range-markers {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Sora', sans-serif;
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .crowd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .crowd-stat {
+    border: 2px solid var(--line);
+    background: var(--paper);
+    padding: 14px;
+  }
+  .crowd-stat .k {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .crowd-stat .v {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+  }
+  .crowd-note {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .crowd-caption {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    max-width: 180px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+ 
+  /* ---- share panel ---- */
+  .share-panel {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--line);
+    border-radius: 0;
+    padding: 22px;
+    background: var(--paper);
+  }
+  .share-title { font-size: 14px; font-weight: 900; text-align: center; margin-bottom: 16px; text-transform: uppercase; }
+  .card-toggle { display: flex; background: var(--mono-soft); border: 1px solid var(--line); border-radius: 0; padding: 4px; margin-bottom: 16px; }
+  .card-toggle button {
+    flex: 1; border: 1px solid transparent; background: transparent; padding: 9px 0;
+    font-size: 13.5px; font-weight: 900; color: var(--muted);
+    border-radius: 0; cursor: pointer; font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+  }
+  .card-toggle button.active { background: var(--ink); color: var(--paper); border-color: var(--line); box-shadow: 0 0 0 1px var(--paper) inset; }
+ 
+  .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .share-btn {
+    padding: 13px 0;
+    border-radius: 0;
+    border: 2px solid var(--line);
+    background: var(--surface);
+    font-size: 13.5px;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .share-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .share-links { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+  .share-links a { color: var(--muted); text-decoration: underline; cursor: pointer; }
+  .share-confirm { text-align: center; font-size: 12px; color: var(--muted); margin-top: 12px; min-height: 16px; font-weight: 700; }
+
+  .growth-tips {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 0;
+    padding: 24px;
+    box-shadow: 7px 7px 0 var(--shadow);
+    margin-top: 22px;
+  }
+  .growth-tips-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .growth-tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .growth-tip-card {
+    border: 2px solid var(--line);
+    background: var(--surface);
+    padding: 16px;
+  }
+  .growth-tip-card h3 {
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    text-transform: uppercase;
+    margin: 0 0 12px;
+  }
+  .growth-tip-card ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.8;
+  }
+  .growth-tip-card li::marker { color: var(--ink); }
+  .research-note {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    line-height: 1.7;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .research-note strong { color: var(--ink); }
+  .research-sources {
+    display: grid;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .research-sources a {
+    display: block;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 10px 12px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+  .research-sources a:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  @keyframes pageDrop {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes panelKick {
+    0% { opacity: 0; transform: translateY(18px) rotate(-1.8deg) scale(0.98); }
+    70% { opacity: 1; transform: translateY(-2px) rotate(0.8deg) scale(1.01); }
+    100% { opacity: 1; transform: translateY(0) rotate(-0.2deg) scale(1); }
+  }
+
+  @keyframes slamTitle {
+    0% { opacity: 0; transform: translateX(-18px) skewX(-8deg) scale(1.04); }
+    100% { opacity: 1; transform: translateX(0) skewX(0) scale(1); }
+  }
+
+  @keyframes resultsBurst {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); filter: contrast(1.6); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: contrast(1); }
+  }
+
+  @keyframes growBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  @keyframes sketchJitter {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(1px, -1px); }
+  }
+
+  @keyframes headBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
+  @keyframes speedSweep {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(1deg) scale(1.02); }
+  }
+
+  @keyframes tonePulse {
+    0%, 100% { opacity: 0.28; }
+    50% { opacity: 0.42; }
+  }
+
+  @keyframes numberPop {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-2px) scale(1.05); }
+  }
+
+  @keyframes crowdRise {
+    to { opacity: 1; transform: translateY(0) scaleY(1); }
+  }
+
+  @keyframes matchFlash {
+    0%, 100% { filter: invert(0); transform: translateY(0) scale(1); }
+    50% { filter: invert(1); transform: translateY(-2px) scale(1.08); }
+  }
+
+  @media (max-width: 560px) {
+    .wrap { padding: 20px 16px 56px; }
+    .topbar { align-items: flex-start; }
+    h1 { font-size: 42px; }
+    .input-card, .stat-card, .pop-card, .share-panel, .growth-tips { padding: 20px; }
+    .growth-tips-grid, .share-grid, .crowd-grid { grid-template-columns: 1fr; }
+    .crowd-control { display: grid; grid-template-columns: 1fr; }
+    .stat-big { font-size: 40px; }
+    .bar-label { gap: 12px; }
+    .crowd-stage { height: 180px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 1ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+ 
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Height Twin</div>
+    <button class="sound-toggle" id="soundToggle" aria-pressed="false">
+      <span id="soundIcon">♫</span> <span id="soundText">sound off</span>
+    </button>
+  </div>
+
+  <section class="measurement-scene" aria-label="Height measurement comic scene">
+    <svg class="measurement-svg" viewBox="0 0 620 180" xmlns="http://www.w3.org/2000/svg">
+      <rect class="scene-frame" x="1" y="1" width="618" height="178" rx="0" />
+      <path class="scene-grid" d="M20 145 H600" />
+      <path class="scene-grid" d="M40 30 V150" />
+      <path class="scene-ruler" d="M80 130 L80 30" />
+      <path class="scene-ruler" d="M80 30 L470 30" />
+      <path class="scene-ruler" d="M80 130 L470 130" />
+      <path class="scene-ruler" d="M90 126 L90 34" />
+      <path class="scene-ruler" d="M100 126 L100 34" />
+      <path class="scene-ruler" d="M110 126 L110 34" />
+      <path class="scene-ruler" d="M120 126 L120 34" />
+      <path class="scene-ruler" d="M130 126 L130 34" />
+      <path class="scene-ruler" d="M140 126 L140 34" />
+      <path class="scene-ruler" d="M150 126 L150 34" />
+      <path class="scene-ruler" d="M160 126 L160 34" />
+      <path class="scene-ruler" d="M170 126 L170 34" />
+      <path class="scene-ruler" d="M180 126 L180 34" />
+      <path class="scene-ruler" d="M190 126 L190 34" />
+      <path class="scene-ruler" d="M200 126 L200 34" />
+      <text class="scene-text" x="350" y="72">HEIGHT</text>
+      <text class="scene-text" x="355" y="105">CHECK</text>
+      <ellipse class="scene-head" cx="250" cy="92" rx="30" ry="30" />
+      <path class="scene-person" d="M250 124 L250 105 L240 132 L260 132" />
+      <path class="scene-person" d="M250 124 L230 140 L260 140" />
+      <path class="scene-person" d="M250 124 L245 150" />
+      <path class="scene-person" d="M250 124 L270 150" />
+      <path class="scene-person" d="M235 118 L205 96" />
+      <path class="scene-person" d="M263 118 L294 100" />
+      <path class="scene-person" d="M225 150 L205 154" />
+      <path class="scene-ruler" d="M205 150 L295 150" />
+      <path class="scene-ruler" d="M205 150 L210 150" />
+      <path class="scene-ruler" d="M215 150 L217 145" />
+      <path class="scene-ruler" d="M225 150 L225 145" />
+      <path class="scene-ruler" d="M235 150 L235 145" />
+      <path class="scene-ruler" d="M245 150 L245 145" />
+      <path class="scene-ruler" d="M255 150 L255 145" />
+      <path class="scene-ruler" d="M265 150 L265 145" />
+      <path class="scene-ruler" d="M275 150 L275 145" />
+      <path class="scene-ruler" d="M285 150 L285 145" />
+      <path class="scene-ruler" d="M295 150 L295 145" />
+      <path class="scene-ruler" d="M305 150 L305 145" />
+      <text class="scene-text" x="480" y="142">CM</text>
+    </svg>
+  </section>
+ 
+  <div class="hero-row">
+    <span class="manga-kicker">Height Twin Mode</span>
+    <span class="hero-code">Platform 09</span>
+  </div>
+
+  <h1>How rare is<br>your height?</h1>
+  <p class="lede">How many people until you meet someone within ±1cm of your height?</p>
+ 
+  <div class="input-card">
+    <div class="seg" id="genderSeg">
+      <button class="active" data-val="male">Male</button>
+      <button data-val="female">Female</button>
+    </div>
+
+    <div class="slider-block">
+      <div class="slider-readout"><span id="cmVal">170</span><span class="unit" id="unitLabel">cm</span></div>
+      <input type="range" id="heightSlider" min="140" max="274" value="170" step="1">
+      <div class="ticks"><span>140</span><span>160</span><span>180</span><span>205</span><span>274</span></div>
+    </div>
+ 
+    <div class="field">
+      <label>State (optional)</label>
+      <select id="stateSelect"><option value="">National</option></select>
+    </div>
+ 
+    <button class="go" onclick="reveal()">Reveal my rank</button>
+  </div>
+ 
+  <div id="results">
+    <div class="stat-card">
+      <div class="stat-tag" id="rHeader">170CM · MALE</div>
+      <div class="stat-big" id="rBig">—</div>
+      <div class="stat-sub" id="rSub">—</div>
+      <div class="stat-metrics">
+        <div class="m"><div class="k">Rarity</div><div class="v" id="mRarity">—</div></div>
+        <div class="m"><div class="k">Vs. average</div><div class="v" id="mDiff">—</div></div>
+        <div class="m"><div class="k">Group mean</div><div class="v" id="mMean">—</div></div>
+      </div>
+    </div>
+ 
+    <h2>Your height, in perspective</h2>
+    <p class="h2-sub">Roughly how many people, out of every 100,000, are around this exact height.</p>
+    <div class="bars" id="bars"></div>
+ 
+    <div class="pop-card">
+      <div class="q" id="popQ">How many Indians are around your height?</div>
+      <div class="n" id="popN">—<span>estimated</span></div>
+      <div class="note">Rough order-of-magnitude, based on a ±1cm band and India's adult population.</div>
+    </div>
+
+    <div class="crowd-panel">
+      <div class="crowd-title">Platform crowd</div>
+      <p class="crowd-sub">You enter a packed Tokyo-style station platform. How soon does your height twin appear?</p>
+
+      <div class="crowd-stage">
+        <div class="crowd-stage-grid"></div>
+        <div class="crowd-silhouettes" id="crowdSilhouettes"></div>
+        <div class="platform-rail"></div>
+      </div>
+
+      <div class="crowd-control">
+        <div class="crowd-slider-wrap">
+          <input type="range" id="crowdSlider" min="10" max="10000" value="100" step="10">
+          <div class="range-markers">
+            <span>10</span>
+            <span>100</span>
+            <span>1,000</span>
+            <span>10,000</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="crowd-grid">
+        <div class="crowd-stat">
+          <div class="k">Height twin probability</div>
+          <div class="v" id="heightTwinChance">—</div>
+        </div>
+        <div class="crowd-stat">
+          <div class="k">Any two match</div>
+          <div class="v" id="anyPairChance">—</div>
+        </div>
+      </div>
+      <div class="crowd-note" id="crowdNote">Reveal your rank and step onto the platform.</div>
+    </div>
+ 
+    <div class="share-panel">
+      <div class="share-title">Choose your height card</div>
+      <div class="card-toggle" id="cardToggle">
+        <button class="active" data-val="stats">Stats</button>
+        <button data-val="classic">Classic</button>
+      </div>
+      <div class="share-grid">
+        <button class="share-btn primary" onclick="shareImage()">Share image</button>
+        <button class="share-btn" onclick="saveImage()">Save image</button>
+      </div>
+      <div class="share-grid">
+        <button class="share-btn" onclick="shareLink()">Share link</button>
+        <button class="share-btn" onclick="postToX()">Post to X</button>
+      </div>
+      <div class="share-links">
+        <a onclick="saveImage()">Open full-size image</a>
+        <a onclick="resetForm()">Check another height</a>
+      </div>
+      <div class="share-confirm" id="shareConfirm"></div>
+    </div>
+
+    <section class="growth-tips">
+      <div class="growth-tips-title">Research file</div>
+      <div class="growth-tips-grid">
+        <div class="growth-tip-card">
+          <h3>Source base</h3>
+          <ul>
+            <li>NFHS-5 / India DHS 2019-21 is the main survey reference.</li>
+            <li>National averages use roughly 165cm for men and 152cm for women.</li>
+            <li>Male state comparisons are hardcoded approximate means.</li>
+            <li>Female state comparisons are not shown until matching data is added.</li>
+          </ul>
+        </div>
+        <div class="growth-tip-card">
+          <h3>Math model</h3>
+          <ul>
+            <li>Percentile is estimated with a normal distribution curve.</li>
+            <li>Rarity is the upper or lower tail of that curve.</li>
+            <li>The population count uses a rough +/-1cm height band.</li>
+            <li>This is a fun estimate, not an official individual rank.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="research-note">
+        <strong>Reading guide:</strong> the score is a model-based estimate from published survey averages, not a direct lookup in raw NFHS microdata. Adult height is shaped mostly by genetics, with childhood nutrition, health and living conditions also influencing population-level differences.
+        <ul class="research-sources">
+          <li><a href="https://www.dhsprogram.com/publications/publication-FR375-DHS-Final-Reports.cfm" target="_blank" rel="noopener noreferrer">NFHS-5 / India DHS 2019-21 final report</a></li>
+          <li><a href="https://www.data.gov.in/resource/all-india-and-stateut-wise-factsheets-national-family-health-survey-nfhs-5-2019-2021" target="_blank" rel="noopener noreferrer">NFHS-5 state factsheet data</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/21560461/" target="_blank" rel="noopener noreferrer">Published study on Indian height variation</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<audio id="music" src="materials/comp.mp3" loop preload="auto"></audio>
+ 
+<canvas id="cardCanvas" width="1000" height="1250" style="display:none;"></canvas>
+ 
+<script>
+const NATIONAL = { male: { mean: 165.0, sd: 6.5 }, female: { mean: 152.0, sd: 6.0 } };
+const STATE_MALE_MEAN = {
+  Punjab: 172, Kerala: 169, Goa: 169, Haryana: 171, Delhi: 169,
+  Rajasthan: 168, Gujarat: 167, Maharashtra: 166, Karnataka: 166,
+  TamilNadu: 165, AndhraPradesh: 165, Telangana: 165, WestBengal: 164,
+  UttarPradesh: 164, MadhyaPradesh: 163, Odisha: 162, Bihar: 163,
+  Jharkhand: 162, Assam: 163, Chhattisgarh: 162,
+};
+const INDIA_ADULTS = { male: 500000000, female: 480000000 }; // rough adult population order-of-magnitude
+ 
+let currentGender = 'male';
+let currentState = '';
+let lastResult = null;
+ 
+const genderSeg = document.getElementById('genderSeg');
+genderSeg.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    genderSeg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentGender = btn.dataset.val;
+    if (currentGender === 'female') currentState = '';
+    renderStateOptions();
+  });
+});
+
+function renderStateOptions() {
+  const sel = document.getElementById('stateSelect');
+  sel.innerHTML = '<option value="">National</option>';
+  if (currentGender === 'male') {
+    Object.keys(STATE_MALE_MEAN).forEach(s => {
+      const o = document.createElement('option');
+      o.value = s;
+      o.textContent = s.replace(/([A-Z])/g, ' $1').trim();
+      sel.appendChild(o);
+    });
+    sel.disabled = false;
+  } else {
+    sel.disabled = true;
+  }
+}
+renderStateOptions();
+document.getElementById('stateSelect').addEventListener('change', e => currentState = e.target.value);
+ 
+const slider = document.getElementById('heightSlider');
+const cmVal = document.getElementById('cmVal');
+const unitLabel = document.getElementById('unitLabel');
+const crowdSlider = document.getElementById('crowdSlider');
+const crowdSilhouettes = document.getElementById('crowdSilhouettes');
+
+slider.addEventListener('input', renderHeightReadout);
+crowdSlider.addEventListener('input', updateCrowdScene);
+
+function formatHeightReadout(cm) {
+  unitLabel.textContent = 'cm';
+  return Math.round(cm);
+}
+
+function getHeightCm() {
+  return parseFloat(slider.value);
+}
+
+function renderHeightReadout() {
+  const cm = getHeightCm();
+  const display = formatHeightReadout(cm);
+  cmVal.textContent = display;
+  cmVal.parentElement.classList.remove('pop');
+  void cmVal.parentElement.offsetWidth;
+  cmVal.parentElement.classList.add('pop');
+}
+
+renderHeightReadout();
+loadSharedResult();
+ 
+const cardToggle = document.getElementById('cardToggle');
+let cardMode = 'stats';
+cardToggle.querySelectorAll('button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    cardToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    cardMode = btn.dataset.val;
+  });
+});
+
+const soundToggle = document.getElementById('soundToggle');
+const soundText = document.getElementById('soundText');
+const soundIcon = document.getElementById('soundIcon');
+const music = document.getElementById('music');
+
+soundToggle.addEventListener('click', async () => {
+  if (!music.paused) {
+    music.pause();
+    music.currentTime = 0;
+    soundToggle.classList.remove('active');
+    soundToggle.setAttribute('aria-pressed', 'false');
+    soundText.textContent = 'sound off';
+    soundIcon.textContent = '♫';
+  } else {
+    try {
+      if (music.readyState >= 2) {
+        await music.play();
+      } else {
+        music.load();
+        await music.play();
+      }
+      soundToggle.classList.add('active');
+      soundToggle.setAttribute('aria-pressed', 'true');
+      soundText.textContent = 'sound on';
+      soundIcon.textContent = '♪';
+    } catch (e) {
+      soundText.textContent = 'sound off';
+      soundIcon.textContent = '♫';
+    }
+  }
+});
+
+function normalCdf(z) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp((-z * z) / 2);
+  let p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  if (z > 0) p = 1 - p;
+  return p;
+}
+function normalPdf(x, mean, sd) {
+  return (1 / (sd * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mean) / sd, 2));
+}
+
+function probabilityBetween(low, high, mean, sd) {
+  return normalCdf((high - mean) / sd) - normalCdf((low - mean) / sd);
+}
+
+function formatPct(value) {
+  if (value >= 99.95) return '>99.9%';
+  if (value < 0.1 && value > 0) return '<0.1%';
+  return value.toFixed(value >= 10 ? 1 : 2) + '%';
+}
+
+function getStanding(percentile) {
+  const share = percentile >= 50 ? percentile : 100 - percentile;
+  const direction = percentile >= 50 ? 'Taller' : 'Shorter';
+  const tier =
+    share >= 99 ? 'Legend panel' :
+    share >= 95 ? 'Final-boss height' :
+    share >= 85 ? 'Tall arc' :
+    share >= 65 ? 'Above-average frame' :
+    share >= 50 ? 'Main-cast range' :
+    'Common panel';
+
+  return {
+    share: Math.round(share * 10) / 10,
+    direction,
+    tail: percentile >= 50 ? 'top' : 'bottom',
+    tier,
+  };
+}
+ 
+function reveal() {
+  const height = getHeightCm();
+  let { mean, sd } = NATIONAL[currentGender];
+  if (currentGender === 'male' && currentState && STATE_MALE_MEAN[currentState]) {
+    mean = STATE_MALE_MEAN[currentState];
+  }
+ 
+  const z = (height - mean) / sd;
+  const percentile = normalCdf(z) * 100;
+  const taller = Math.round(percentile * 10) / 10;
+  const tailPct = percentile > 50 ? 100 - percentile : percentile;
+  const oneInX = Math.round(100 / Math.max(tailPct, 0.1));
+  const diff = Math.round((height - mean) * 10) / 10;
+  const groupLabel = currentGender === 'male' ? 'men' : 'women';
+  const groupDisplay = currentGender === 'male' ? 'Indian men' : 'Indian women';
+  const refLabel = currentState ? currentState.replace(/([A-Z])/g, ' $1').trim() : 'India';
+  const standing = getStanding(percentile);
+
+  lastResult = { height, mean, sd, percentile, taller, oneInX, diff, groupLabel, refLabel, standing, groupDisplay };
+
+  const heightLabel = Math.round(height) + 'CM';
+  document.getElementById('rHeader').textContent = heightLabel + ' · ' + currentGender.toUpperCase() + ' · ' + standing.tier;
+  document.getElementById('rBig').textContent = standing.share + '%';
+  document.getElementById('rSub').textContent =
+    standing.direction + ' than about ' + standing.share + '% of ' + refLabel + ' ' + groupDisplay + '.';
+  const natMean = NATIONAL[currentGender].mean;
+  const tallestState = currentGender === 'male' ? Math.max(...Object.values(STATE_MALE_MEAN)) : null;
+  const shortestState = currentGender === 'male' ? Math.min(...Object.values(STATE_MALE_MEAN)) : null;
+  const tallestName = currentGender === 'male' ? Object.keys(STATE_MALE_MEAN).find(k => STATE_MALE_MEAN[k] === tallestState) : null;
+  const shortestName = currentGender === 'male' ? Object.keys(STATE_MALE_MEAN).find(k => STATE_MALE_MEAN[k] === shortestState) : null;
+ 
+  const points = [
+    { name: height + 'cm', tag: 'You', value: normalPdf(height, natMean, sd) * 100000, you: true },
+    { name: natMean + 'cm', tag: 'National average', value: normalPdf(natMean, natMean, sd) * 100000 },
+  ];
+  if (currentGender === 'male') {
+    points.push({ name: tallestState + 'cm', tag: tallestName.replace(/([A-Z])/g, ' $1').trim() + ' average (tallest)', value: normalPdf(tallestState, natMean, sd) * 100000 });
+    points.push({ name: shortestState + 'cm', tag: shortestName.replace(/([A-Z])/g, ' $1').trim() + ' average (shortest)', value: normalPdf(shortestState, natMean, sd) * 100000 });
+  }
+  const maxVal = Math.max(...points.map(p => p.value));
+  const barsEl = document.getElementById('bars');
+  barsEl.innerHTML = '';
+  points.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'bar-row';
+    row.innerHTML =
+      '<div class="bar-label"><span><span class="name">' + p.name + '</span> <span class="tag">' + p.tag + '</span></span>' +
+      '<span class="val">' + Math.round(p.value) + '</span></div>' +
+      '<div class="bar-track"><div class="bar-fill' + (p.you ? ' you' : '') + '" style="width:' + (p.value / maxVal * 100) + '%"></div></div>';
+    barsEl.appendChild(row);
+  });
+ 
+  // ---- population estimate ----
+  const density = normalPdf(height, natMean, sd); // per cm
+  const bandCount = Math.round(density * 2 * INDIA_ADULTS[currentGender]); // ±1cm band
+  document.getElementById('popN').innerHTML = formatCount(bandCount) + '<span>within ±1cm of you</span>';
+  updateCrowdScene();
+ 
+  document.getElementById('shareConfirm').textContent = '';
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+ 
+function formatCount(n) {
+  if (n >= 1e7) return (n / 1e7).toFixed(1) + ' crore';
+  if (n >= 1e5) return (n / 1e5).toFixed(1) + ' lakh';
+  return n.toLocaleString('en-IN');
+}
+
+function estimatePairBandChance(mean, sd, crowdSize) {
+  let sameBandMass = 0;
+  for (let cm = 120; cm <= 230; cm += 2) {
+    const p = probabilityBetween(cm - 1, cm + 1, mean, sd);
+    sameBandMass += p * p;
+  }
+  const pairs = crowdSize * (crowdSize - 1) / 2;
+  return 1 - Math.exp(-pairs * sameBandMass);
+}
+
+function updateCrowdScene() {
+  if (!lastResult) return;
+
+  const crowdSize = Math.min(10000, Math.max(10, Number(crowdSlider.value) || 10));
+  crowdSlider.value = crowdSize;
+
+  const { height, mean, sd, refLabel, groupLabel, groupDisplay } = lastResult;
+  const yourBand = probabilityBetween(height - 1, height + 1, mean, sd);
+  const someoneNearYou = 1 - Math.pow(1 - yourBand, crowdSize);
+  const anyPair = estimatePairBandChance(mean, sd, crowdSize);
+  const crowdForHalf = Math.ceil(Math.log(0.5) / Math.log(1 - yourBand));
+
+  const heightTwinPct = someoneNearYou * 100;
+  const crowdProbabilityText = 'In a crowd of ' + formatCount(crowdSize) + ' people, there’s a ' + formatPct(heightTwinPct) + ' chance someone stands within ±1cm of you.';
+
+  document.getElementById('heightTwinChance').textContent = formatPct(heightTwinPct);
+  document.getElementById('anyPairChance').textContent = formatPct(anyPair * 100);
+  document.getElementById('crowdNote').textContent = crowdProbabilityText + ' About ' + formatCount(crowdForHalf) + ' ' + refLabel + ' ' + groupDisplay + ' gives a 50-50 shot of someone landing within ±1cm of your height.';
+
+  drawCrowdSilhouettes(crowdSize);
+}
+
+function drawCrowdSilhouettes(crowdSize) {
+  const total = Math.min(80, Math.max(8, Math.round(8 + Math.sqrt(crowdSize) / 3)));
+  const visible = Math.min(80, Math.max(8, Math.round(crowdSize / 150)));
+  const activeIndex = Math.min(visible - 1, Math.max(0, Math.round((visible * 0.72))));
+  crowdSilhouettes.innerHTML = '';
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'crowd-silhouette';
+    dot.style.setProperty('--h', String(22 + ((i % 6) * 5)) + 'px');
+    dot.style.height = String(22 + ((i % 6) * 5)) + 'px';
+    dot.style.width = String(8 + ((i % 4) * 2)) + 'px';
+    dot.style.opacity = String(0.68 + ((i % 4) * 0.08));
+    if (i === activeIndex) {
+      dot.classList.add('match');
+      dot.style.setProperty('--h', '36px');
+    }
+    crowdSilhouettes.appendChild(dot);
+  }
+}
+ 
+function resetForm() {
+  document.getElementById('results').classList.remove('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+ 
+// ---- share/card actions ----
+function drawCard() {
+  if (!lastResult) return null;
+  const c = document.getElementById('cardCanvas');
+  const ctx = c.getContext('2d');
+  const { height, percentile, taller, oneInX, diff, mean, groupLabel, refLabel } = lastResult;
+
+  if (cardMode === 'classic') {
+    drawClassicCard(ctx, lastResult);
+  } else {
+    drawStatsCard(ctx, lastResult);
+  }
+
+  return c;
+}
+
+function drawStatsCard(ctx, result) {
+  const { height, oneInX, diff, mean, groupLabel, refLabel, standing, groupDisplay } = result;
+  ctx.clearRect(0, 0, 1000, 1250);
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(0, 0, 1000, 1250);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.55)';
+  ctx.font = '600 26px Inter, sans-serif';
+  ctx.fillText('HEIGHT TWIN', 60, 90);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '800 34px Sora, sans-serif';
+  ctx.fillText(height + 'CM · ' + (groupLabel === 'men' ? 'MALE' : 'FEMALE'), 60, 170);
+
+  ctx.font = '800 150px Sora, sans-serif';
+  ctx.fillText(standing.share + '%', 60, 400);
+
+  ctx.font = '500 30px Inter, sans-serif';
+  ctx.fillStyle = 'rgba(255,255,255,0.75)';
+  const subText = standing.direction + ' than about ' + standing.share + '% of ' + refLabel + ' ' + groupDisplay;
+  wrapText(ctx, subText, 60, 460, 860, 40);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+  ctx.beginPath(); ctx.moveTo(60, 560); ctx.lineTo(940, 560); ctx.stroke();
+
+  const stats = [
+    ['RARITY', standing.tail.toUpperCase() + ' 1 in ' + oneInX],
+    ['VS. AVERAGE', (diff >= 0 ? '+' : '') + diff + ' cm'],
+    ['GROUP MEAN', mean + ' cm'],
+  ];
+  let sx = 60;
+  stats.forEach(([k, v]) => {
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.font = '600 20px Inter, sans-serif';
+    ctx.fillText(k, sx, 620);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '700 32px Sora, sans-serif';
+    ctx.fillText(v, sx, 660);
+    sx += 300;
+  });
+
+  ctx.fillStyle = 'rgba(255,255,255,0.4)';
+  ctx.font = '500 22px Inter, sans-serif';
+  ctx.fillText('heighttwin.com', 60, 1180);
+}
+
+function drawClassicCard(ctx, result) {
+  const { height, oneInX, diff, mean, groupLabel, refLabel, standing } = result;
+  const standingLabel = standing.direction.toUpperCase() + ' THAN';
+
+  ctx.clearRect(0, 0, 1000, 1250);
+  ctx.fillStyle = '#f7f7f6';
+  ctx.fillRect(0, 0, 1000, 1250);
+
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(20, 20, 960, 1210);
+  ctx.setLineDash([4, 6]);
+  ctx.strokeRect(40, 40, 920, 1170);
+  ctx.setLineDash([]);
+
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#111111';
+  ctx.font = '900 84px Arial';
+  ctx.fillText('HEIGHT', 50, 118);
+  ctx.fillText('RANK', 50, 205);
+
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(50, 250, 450, 250);
+
+  ctx.fillStyle = '#ffffff';
+  ctx.font = '900 150px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(standing.share + '%', 275, 315);
+
+  ctx.font = '900 30px Arial';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText('RARE SCORE', 275, 390);
+
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#111111';
+  ctx.font = '900 42px Arial';
+  ctx.fillText(Math.round(height) + 'CM · ' + (groupLabel === 'men' ? 'MALE' : 'FEMALE'), 560, 300);
+
+  ctx.font = '900 24px Arial';
+  ctx.fillText(standingLabel, 560, 360);
+  ctx.font = '900 54px Arial';
+  ctx.fillText(standing.share + '%', 560, 425);
+
+  ctx.font = '700 26px Arial';
+  wrapText(ctx, 'of ' + refLabel + ' ' + groupLabel, 560, 475, 360, 34);
+
+  ctx.strokeStyle = '#111111';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(50, 570);
+  ctx.lineTo(950, 570);
+  ctx.stroke();
+
+  const rows = [
+    ['RARITY', standing.tail + ' 1 in ' + oneInX],
+    ['VS AVG', (diff >= 0 ? '+' : '') + diff + ' cm'],
+    ['MEAN', mean + ' cm'],
+  ];
+  rows.forEach(([label, value], index) => {
+    const y = 665 + index * 125;
+    ctx.font = '900 24px Arial';
+    ctx.fillText(label, 70, y);
+    ctx.font = '900 54px Arial';
+    ctx.fillText(value, 70, y + 58);
+  });
+
+  ctx.font = '900 34px Arial';
+  ctx.fillText('HEIGHT TWIN', 70, 1140);
+  ctx.font = '700 22px Arial';
+  ctx.fillText('heighttwin.com', 70, 1180);
+}
+ 
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(' ');
+  let line = '', cy = y;
+  words.forEach(w => {
+    const test = line + w + ' ';
+    if (ctx.measureText(test).width > maxWidth && line) {
+      ctx.fillText(line, x, cy);
+      line = w + ' ';
+      cy += lineHeight;
+    } else line = test;
+  });
+  ctx.fillText(line, x, cy);
+}
+ 
+async function saveImage() {
+  const c = drawCard();
+  if (!c) { alert('Reveal your result first'); return; }
+  const link = document.createElement('a');
+  link.download = 'my-height-card.png';
+  link.href = c.toDataURL('image/png');
+  link.click();
+  confirm('Image saved.');
+}
+ 
+async function shareImage() {
+  const c = drawCard();
+  if (!c) { alert('Reveal your result first'); return; }
+  c.toBlob(async (blob) => {
+    const file = new File([blob], 'height-card.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: 'My height, ranked' });
+        confirm('Shared.');
+      } catch (e) { /* user cancelled */ }
+    } else {
+      saveImage();
+    }
+  });
+}
+ 
+function shareLink() {
+  if (!lastResult) { alert('Reveal your result first'); return; }
+  const url = location.origin + location.pathname + '?h=' + lastResult.height + '&g=' + currentGender + (currentState ? '&s=' + currentState : '');
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => confirm('Link copied.'));
+  } else {
+    confirm(url);
+  }
+}
+ 
+function postToX() {
+  let text = 'How rare is your height? Check your own height ranking.';
+
+  if (lastResult) {
+    const groupDisplay = lastResult.groupDisplay || (lastResult.groupLabel === 'men' ? 'Indian men' : 'Indian women');
+    text = "I'm " + lastResult.standing.direction.toLowerCase() + " than about " + lastResult.standing.share + "% of " + lastResult.refLabel + " " + groupDisplay + ". How rare is your height?";
+  }
+
+  const url = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
+  window.open(url, '_blank', 'noopener,noreferrer');
+  confirm('Posting to X');
+}
+ 
+function confirm(msg) {
+  document.getElementById('shareConfirm').textContent = msg;
+}
+
+function loadSharedResult() {
+  const params = new URLSearchParams(location.search);
+  const height = Number(params.get('h'));
+  const gender = params.get('g');
+  const state = params.get('s');
+
+  if (!height || height < 140 || height > 274 || !NATIONAL[gender]) return;
+
+  currentGender = gender;
+  genderSeg.querySelectorAll('button').forEach(button => {
+    button.classList.toggle('active', button.dataset.val === gender);
+  });
+
+  currentState = gender === 'male' && STATE_MALE_MEAN[state] ? state : '';
+  renderStateOptions();
+  document.getElementById('stateSelect').value = currentState;
+
+  slider.value = Math.round(height);
+  renderHeightReadout();
+  reveal();
+}
+</script>
+ 
+</body>
+</html>
