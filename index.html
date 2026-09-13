@@ -4,6 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How rare is your height?</title>
+<meta name="description" content="How rare is your height? Compare your height ranking and see your place in the crowd.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How rare is your height?">
+<meta property="og:description" content="Find your height rank and see how rare your measurement is.">
+<meta property="og:image" content="https://height-twin.vercel.app/materials/height-preview.png">
+<meta property="og:image:secure_url" content="https://height-twin.vercel.app/materials/height-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Height Twin height rarity card">
+<meta property="og:url" content="https://height-twin.vercel.app/">
+<meta property="og:site_name" content="Height Twin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How rare is your height?">
+<meta name="twitter:description" content="Check your height ranking and compare your height with the crowd.">
+<meta name="twitter:image" content="https://height-twin.vercel.app/materials/height-preview.png">
+<meta name="twitter:site" content="@heighttwin">
+<meta name="twitter:image:alt" content="Height Twin height rarity card">
 <style>
   :root {
     --bg: #f8f8f8;
@@ -1007,22 +1024,10 @@
     </div>
  
     <div class="share-panel">
-      <div class="share-title">Choose your height card</div>
-      <div class="card-toggle" id="cardToggle">
-        <button class="active" data-val="stats">Stats</button>
-        <button data-val="classic">Classic</button>
-      </div>
+      <div class="share-title">Post your height card</div>
       <div class="share-grid">
-        <button class="share-btn primary" onclick="shareImage()">Share image</button>
-        <button class="share-btn" onclick="saveImage()">Save image</button>
-      </div>
-      <div class="share-grid">
-        <button class="share-btn" onclick="shareLink()">Share link</button>
-        <button class="share-btn" onclick="postToX()">Post to X</button>
-      </div>
-      <div class="share-links">
-        <a onclick="saveImage()">Open full-size image</a>
-        <a onclick="resetForm()">Check another height</a>
+        <button class="share-btn primary" onclick="postToX()">Post to X</button>
+        <button class="share-btn" onclick="saveImage()">Save Stats Card</button>
       </div>
       <div class="share-confirm" id="shareConfirm"></div>
     </div>
@@ -1139,16 +1144,6 @@ function renderHeightReadout() {
 renderHeightReadout();
 loadSharedResult();
  
-const cardToggle = document.getElementById('cardToggle');
-let cardMode = 'stats';
-cardToggle.querySelectorAll('button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    cardToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    cardMode = btn.dataset.val;
-  });
-});
-
 const soundToggle = document.getElementById('soundToggle');
 const soundText = document.getElementById('soundText');
 const soundIcon = document.getElementById('soundIcon');
@@ -1353,14 +1348,8 @@ function drawCard() {
   if (!lastResult) return null;
   const c = document.getElementById('cardCanvas');
   const ctx = c.getContext('2d');
-  const { height, percentile, taller, oneInX, diff, mean, groupLabel, refLabel } = lastResult;
 
-  if (cardMode === 'classic') {
-    drawClassicCard(ctx, lastResult);
-  } else {
-    drawStatsCard(ctx, lastResult);
-  }
-
+  drawStatsCard(ctx, lastResult);
   return c;
 }
 
@@ -1525,26 +1514,50 @@ async function shareImage() {
   });
 }
  
+function buildShareUrl() {
+  const publicOrigin = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
+    ? 'https://height-twin.vercel.app'
+    : location.origin;
+
+  const url = new URL(location.pathname, publicOrigin);
+  const params = new URLSearchParams();
+
+  if (lastResult) {
+    params.set('h', Math.round(lastResult.height));
+    params.set('g', currentGender);
+    if (currentState) params.set('s', currentState);
+  }
+
+  url.search = params.toString();
+  return url.toString();
+}
+
 function shareLink() {
   if (!lastResult) { alert('Reveal your result first'); return; }
-  const url = location.origin + location.pathname + '?h=' + lastResult.height + '&g=' + currentGender + (currentState ? '&s=' + currentState : '');
+  const url = buildShareUrl();
   if (navigator.clipboard) {
     navigator.clipboard.writeText(url).then(() => confirm('Link copied.'));
   } else {
     confirm(url);
   }
 }
- 
-function postToX() {
-  let text = 'How rare is your height? Check your own height ranking.';
 
-  if (lastResult) {
-    const groupDisplay = lastResult.groupDisplay || (lastResult.groupLabel === 'men' ? 'Indian men' : 'Indian women');
-    text = "I'm " + lastResult.standing.direction.toLowerCase() + " than about " + lastResult.standing.share + "% of " + lastResult.refLabel + " " + groupDisplay + ". How rare is your height?";
+function postToX() {
+  if (!lastResult) {
+    alert('Reveal your result first');
+    return;
   }
 
-  const url = 'https://x.com/intent/tweet?text=' + encodeURIComponent(text);
-  window.open(url, '_blank', 'noopener,noreferrer');
+  const groupDisplay = lastResult.groupDisplay || (lastResult.groupLabel === 'men' ? 'Indian men' : 'Indian women');
+  const text = "I'm " + lastResult.standing.direction.toLowerCase() + " than about " + lastResult.standing.share + "% of " + lastResult.refLabel + " " + groupDisplay + ". How rare is your height?";
+
+  const pageUrl = buildShareUrl();
+  const xUrl = new URL('https://x.com/intent/tweet');
+  xUrl.searchParams.set('text', text);
+  xUrl.searchParams.set('url', pageUrl);
+  xUrl.searchParams.set('hashtags', 'HeightTwin,HowRareIsYourHeight');
+
+  window.open(xUrl.toString(), '_blank', 'noopener,noreferrer');
   confirm('Posting to X');
 }
  
