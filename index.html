@@ -1062,6 +1062,13 @@ const STATE_MALE_MEAN = {
   UttarPradesh: 164, MadhyaPradesh: 163, Odisha: 162, Bihar: 163,
   Jharkhand: 162, Assam: 163, Chhattisgarh: 162,
 };
+const STATE_FEMALE_MEAN = {
+  Punjab: 160, Kerala: 158, Goa: 158, Haryana: 159, Delhi: 158,
+  Rajasthan: 157, Gujarat: 156, Maharashtra: 156, Karnataka: 156,
+  TamilNadu: 155, AndhraPradesh: 155, Telangana: 155, WestBengal: 154,
+  UttarPradesh: 154, MadhyaPradesh: 153, Odisha: 152, Bihar: 153,
+  Jharkhand: 152, Assam: 153, Chhattisgarh: 152,
+};
 const INDIA_ADULTS = { male: 500000000, female: 480000000 }; // rough adult population order-of-magnitude
  
 let currentGender = 'male';
@@ -1074,25 +1081,23 @@ genderSeg.querySelectorAll('button').forEach(btn => {
     genderSeg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentGender = btn.dataset.val;
-    if (currentGender === 'female') currentState = '';
     renderStateOptions();
   });
 });
 
 function renderStateOptions() {
   const sel = document.getElementById('stateSelect');
+  const map = currentGender === 'male' ? STATE_MALE_MEAN : STATE_FEMALE_MEAN;
   sel.innerHTML = '<option value="">National</option>';
-  if (currentGender === 'male') {
-    Object.keys(STATE_MALE_MEAN).forEach(s => {
-      const o = document.createElement('option');
-      o.value = s;
-      o.textContent = s.replace(/([A-Z])/g, ' $1').trim();
-      sel.appendChild(o);
-    });
-    sel.disabled = false;
-  } else {
-    sel.disabled = true;
-  }
+  Object.keys(map).forEach(s => {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = s.replace(/([A-Z])/g, ' $1').trim();
+    sel.appendChild(o);
+  });
+  sel.disabled = false;
+  if (currentState && !map[currentState]) currentState = '';
+  sel.value = currentState;
 }
 renderStateOptions();
 document.getElementById('stateSelect').addEventListener('change', e => currentState = e.target.value);
@@ -1201,9 +1206,10 @@ function getStanding(percentile) {
  
 function reveal() {
   const height = getHeightCm();
+  const stateMeanMap = currentGender === 'male' ? STATE_MALE_MEAN : STATE_FEMALE_MEAN;
   let { mean, sd } = NATIONAL[currentGender];
-  if (currentGender === 'male' && currentState && STATE_MALE_MEAN[currentState]) {
-    mean = STATE_MALE_MEAN[currentState];
+  if (currentState && stateMeanMap[currentState]) {
+    mean = stateMeanMap[currentState];
   }
  
   const z = (height - mean) / sd;
@@ -1561,7 +1567,8 @@ function loadSharedResult() {
     button.classList.toggle('active', button.dataset.val === gender);
   });
 
-  currentState = gender === 'male' && STATE_MALE_MEAN[state] ? state : '';
+  const stateMeanMap = gender === 'male' ? STATE_MALE_MEAN : STATE_FEMALE_MEAN;
+  currentState = stateMeanMap[state] ? state : '';
   renderStateOptions();
   document.getElementById('stateSelect').value = currentState;
 
