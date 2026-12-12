@@ -4,6 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How rare is your height?</title>
+<meta name="description" content="See how rare your height is in India, and how big a crowd you need to find your height twin.">
+<link rel="canonical" href="https://checkyourheight.vercel.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Crect x='9' y='5' width='3' height='22' fill='%23fff'/%3E%3Crect x='12' y='7' width='9' height='2.5' fill='%23fff'/%3E%3Crect x='12' y='12' width='6' height='2.5' fill='%23fff'/%3E%3Crect x='12' y='17' width='9' height='2.5' fill='%23fff'/%3E%3Crect x='12' y='22' width='6' height='2.5' fill='%23fff'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Height Twin">
+<meta property="og:title" content="How rare is your height?">
+<meta property="og:description" content="See how rare your height is in India, and how big a crowd you need to find your height twin.">
+<meta property="og:url" content="https://checkyourheight.vercel.app/">
+<meta property="og:image" content="https://checkyourheight.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Height Twin: how rare is your height?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How rare is your height?">
+<meta name="twitter:description" content="See how rare your height is in India, and how big a crowd you need to find your height twin.">
+<meta name="twitter:image" content="https://checkyourheight.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Sora:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #f8f8f8;
@@ -14,6 +33,9 @@
     --mono-soft: #e8e8e8;
     --paper: #fbfbfb;
     --shadow: rgba(0,0,0,0.2);
+    --ease-out: cubic-bezier(.16,1,.3,1);
+    --ease-snap: cubic-bezier(.2,.9,.18,1);
+    --ease-press: cubic-bezier(.3,.7,.4,1);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; }
@@ -61,7 +83,6 @@
     max-width: 620px;
     margin: 0 auto;
     padding: 28px 22px 70px;
-    animation: pageDrop 520ms cubic-bezier(.2,.9,.18,1) both;
   }
  
   .topbar {
@@ -70,6 +91,7 @@
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 20px;
+    animation: fadeDown 420ms var(--ease-out) 0ms both;
   }
 
   .brand { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.14em; margin-bottom: 0; text-transform: uppercase; }
@@ -87,7 +109,10 @@
     cursor: pointer;
     border-radius: 0;
     box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 140ms var(--ease-press), box-shadow 140ms var(--ease-press), background-color 140ms var(--ease-press), color 140ms var(--ease-press);
   }
+  .sound-toggle:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .sound-toggle:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
 
   .sound-toggle.active {
     background: var(--ink);
@@ -103,7 +128,7 @@
     background: var(--paper);
     box-shadow: 4px 4px 0 var(--ink);
     padding: 8px;
-    animation: panelKick 700ms cubic-bezier(.2,.9,.18,1) both;
+    animation: panelKick 700ms var(--ease-snap) 80ms both;
   }
 
   .measurement-scene::before {
@@ -160,6 +185,8 @@
     fill: none;
     stroke: var(--ink);
     stroke-width: 2;
+    stroke-dasharray: 1;
+    animation: strokeDraw 380ms var(--ease-out) calc(250ms + var(--i, 0) * 25ms) both;
   }
 
   .scene-text {
@@ -168,9 +195,10 @@
     font-weight: 900;
     font-size: 24px;
     letter-spacing: 0.08em;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stampIn 260ms var(--ease-snap) var(--d, 600ms) both;
   }
- 
-  .brand { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: 0.14em; margin-bottom: 44px; text-transform: uppercase; }
  
   h1 {
     font-family: 'Sora', sans-serif;
@@ -181,9 +209,9 @@
     margin: 0 0 18px;
     text-transform: uppercase;
     text-shadow: 2px 2px 0 var(--mono-soft);
-    animation: slamTitle 640ms cubic-bezier(.16,1,.3,1) 120ms both;
+    animation: slamTitle 640ms var(--ease-out) 260ms both;
   }
-  .lede { color: var(--muted); font-size: 15px; margin: 0 0 32px; max-width: 40ch; font-weight: 600; }
+  .lede { color: var(--muted); font-size: 15px; margin: 0 0 32px; max-width: 40ch; font-weight: 600; --fu: 12px; animation: fadeUp 420ms var(--ease-out) 360ms both; }
  
   /* ---- input card ---- */
   .input-card {
@@ -195,41 +223,7 @@
     padding: 26px 26px 28px;
     box-shadow: 7px 7px 0 var(--ink);
     transform: rotate(-0.2deg);
-    animation: panelKick 680ms cubic-bezier(.2,.9,.18,1) 180ms both;
-  }
-
-  .hero-row {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 12px;
-  }
-
-  .manga-kicker {
-    font-family: 'Sora', sans-serif;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 8px;
-    display: inline-block;
-  }
-
-  .hero-code {
-    font-family: 'Sora', sans-serif;
-    color: var(--ink);
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    border: 2px solid var(--ink);
-    padding: 6px 10px;
-    background: var(--paper);
-    box-shadow: 3px 3px 0 var(--ink);
-    white-space: nowrap;
+    animation: panelKick 680ms var(--ease-snap) 440ms both;
   }
 
   .input-card::before,
@@ -249,6 +243,7 @@
   }
  
   .seg {
+    position: relative;
     display: flex;
     background: var(--paper);
     border: 1px solid var(--line);
@@ -256,7 +251,25 @@
     padding: 4px;
     margin-bottom: 24px;
   }
+  /* sliding active indicator */
+  .seg::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 2);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    box-shadow: inset 0 0 0 1px var(--paper);
+    z-index: 0;
+    transform: translateX(0);
+    transition: transform 320ms var(--ease-snap);
+  }
+  .seg[data-active="female"]::before { transform: translateX(100%); }
   .seg button {
+    position: relative;
+    z-index: 1;
     flex: 1;
     border: 1px solid transparent;
     background: transparent;
@@ -268,8 +281,10 @@
     border-radius: 0;
     cursor: pointer;
     text-transform: uppercase;
+    transition: color 220ms var(--ease-press), transform 140ms var(--ease-press);
   }
-  .seg button.active { background: var(--ink); color: var(--paper); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--paper); }
+  .seg button:active { transform: scale(0.97); }
+  .seg button.active { color: var(--paper); }
  
   .slider-block { margin-bottom: 24px; }
   .slider-readout {
@@ -281,8 +296,28 @@
     font-size: 40px;
     margin-bottom: 14px;
   }
-  .slider-readout.pop { animation: numberPop 180ms steps(2); }
+  .slider-readout.pop #cmVal { animation: tickIn 120ms var(--ease-out) both; }
   .slider-readout .unit { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .slider-readout .unit:empty { display: none; }
+  .unit-toggle { margin-left: auto; align-self: center; display: flex; }
+  .unit-toggle button {
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 4px 9px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    border-radius: 0;
+    cursor: pointer;
+    transition: transform 140ms var(--ease-press), background-color 140ms var(--ease-press), color 140ms var(--ease-press);
+  }
+  .unit-toggle button + button { margin-left: -2px; }
+  .unit-toggle button:active { transform: scale(0.95); }
+  .unit-toggle button.active { background: var(--ink); color: var(--paper); }
  
   input[type=range] {
     -webkit-appearance: none;
@@ -303,13 +338,17 @@
     box-shadow: 0 0 0 2px var(--ink);
     cursor: pointer;
     margin-top: -7px;
+    transition: transform 140ms var(--ease-press);
   }
   input[type=range]::-moz-range-thumb {
     width: 23px; height: 23px; border-radius: 0;
     background: var(--ink); border: 3px solid var(--paper);
     box-shadow: 0 0 0 2px var(--ink); cursor: pointer;
+    transition: transform 140ms var(--ease-press);
   }
-  .ticks { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 800; }
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.15); }
+  input[type=range]:active::-moz-range-thumb { transform: scale(1.15); }
+  .ticks { position: relative; height: 14px; margin-top: 8px; font-size: 11px; color: var(--muted); font-weight: 800; }
  
   .field { margin-bottom: 4px; }
   .field label { display: block; font-size: 12px; font-weight: 900; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.08em; }
@@ -340,10 +379,25 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     box-shadow: 4px 4px 0 var(--mono-soft);
-    transition: transform 160ms ease, box-shadow 160ms ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform 140ms var(--ease-press), box-shadow 140ms var(--ease-press);
   }
   .go:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--mono-soft); }
-  .go:active { transform: scale(0.99); }
+  .go:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--mono-soft); }
+  /* one-shot diagonal shine on hover */
+  .go::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    pointer-events: none;
+    background: rgba(255,255,255,0.28);
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  .go:hover::after { animation: shineSweep 600ms var(--ease-out); }
  
   /* ---- results ---- */
   #results { display: none; margin-top: 40px; }
@@ -360,6 +414,32 @@
     margin-bottom: 28px;
     box-shadow: 7px 7px 0 var(--mono-soft);
   }
+  /* reveal sequence: replayed by toggling .slam from JS */
+  .stat-card.slam { animation: slamCard 560ms var(--ease-snap) both; }
+  .stat-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: #fff;
+    opacity: 0;
+  }
+  .stat-card.slam::after { animation: impactFlash 220ms ease-out both; }
+  .stat-card > .impact-lines {
+    position: absolute;
+    inset: -50%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0.7) 0 1.5deg, transparent 1.5deg 9deg);
+    -webkit-mask-image: radial-gradient(circle, transparent 16%, #000 55%);
+    mask-image: radial-gradient(circle, transparent 16%, #000 55%);
+  }
+  .stat-card.slam > .impact-lines { animation: impactLines 700ms ease-out both; }
+  .stat-card.slam #rHeader { animation: fadeUp 420ms var(--ease-out) 120ms both; }
+  .stat-card.slam #rSub { animation: fadeUp 420ms var(--ease-out) 260ms both; }
+  .stat-card.slam .stat-metrics .m { animation: fadeUp 420ms var(--ease-out) calc(420ms + var(--i, 0) * 70ms) both; }
   .stat-card::before {
     opacity: 0.22;
     background:
@@ -390,13 +470,13 @@
   .h2-sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; font-weight: 700; }
  
   .bars { margin-bottom: 32px; }
-  .bar-row { margin-bottom: 16px; }
+  .bar-row { margin-bottom: 16px; animation: fadeUp 420ms var(--ease-out) both; }
   .bar-label { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; }
   .bar-label .name { font-weight: 900; color: var(--ink); }
   .bar-label .tag { color: var(--muted); font-weight: 700; }
   .bar-label .val { font-weight: 900; font-family: 'Sora', sans-serif; }
   .bar-track { height: 10px; background: var(--mono-soft); border: 1px solid var(--line); border-radius: 0; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 0; background: var(--ink); transform-origin: left; animation: growBar 720ms cubic-bezier(.16,1,.3,1) both; }
+  .bar-fill { height: 100%; border-radius: 0; background: var(--ink); transform-origin: left; animation: growBar 720ms var(--ease-out) both; }
   .bar-fill.you { background: var(--ink); box-shadow: inset 0 0 0 2px var(--paper); }
  
   .pop-card {
@@ -489,6 +569,9 @@
     z-index: 2;
   }
   .crowd-silhouette {
+    position: relative;
+    display: block;
+    flex: 0 0 auto;
     width: 10px;
     height: var(--h, 30px);
     background: var(--ink);
@@ -620,7 +703,7 @@
     display: flex;
     justify-content: space-between;
     font-family: 'Sora', sans-serif;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 900;
     color: var(--muted);
     margin-top: 8px;
@@ -646,6 +729,13 @@
     font-family: 'Sora', sans-serif;
     font-size: 28px;
     font-weight: 900;
+  }
+  .crowd-stat .d {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 6px;
   }
   .crowd-note {
     margin-top: 12px;
@@ -678,15 +768,7 @@
     background: var(--paper);
   }
   .share-title { font-size: 14px; font-weight: 900; text-align: center; margin-bottom: 16px; text-transform: uppercase; }
-  .card-toggle { display: flex; background: var(--mono-soft); border: 1px solid var(--line); border-radius: 0; padding: 4px; margin-bottom: 16px; }
-  .card-toggle button {
-    flex: 1; border: 1px solid transparent; background: transparent; padding: 9px 0;
-    font-size: 13.5px; font-weight: 900; color: var(--muted);
-    border-radius: 0; cursor: pointer; font-family: 'Inter', sans-serif;
-    text-transform: uppercase;
-  }
-  .card-toggle button.active { background: var(--ink); color: var(--paper); border-color: var(--line); box-shadow: 0 0 0 1px var(--paper) inset; }
- 
+
   .share-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   .share-btn {
     padding: 13px 0;
@@ -699,7 +781,13 @@
     cursor: pointer;
     color: var(--ink);
     text-transform: uppercase;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 140ms var(--ease-press), box-shadow 140ms var(--ease-press);
   }
+  .share-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .share-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+  .share-btn[hidden] { display: none; }
+  .share-grid.three .share-btn:last-child { grid-column: 1 / -1; }
   .share-btn.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .share-links { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
   .share-links a { color: var(--muted); text-decoration: underline; cursor: pointer; }
@@ -783,6 +871,97 @@
     color: var(--paper);
   }
 
+  /* ---- focus ---- */
+  button:focus-visible,
+  select:focus-visible,
+  input[type=range]:focus-visible,
+  .crowd-control input[type='range']:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* ---- scroll-in sections (only hidden when JS is running) ---- */
+  .js-anim #results h2,
+  .js-anim #results .h2-sub,
+  .js-anim .pop-card,
+  .js-anim .crowd-panel,
+  .js-anim .share-panel,
+  .js-anim .growth-tips {
+    opacity: 0;
+    transform: translateY(28px) rotate(-0.6deg);
+    transition: opacity 620ms var(--ease-snap), transform 620ms var(--ease-snap);
+  }
+  .js-anim #results h2.in-view,
+  .js-anim #results .h2-sub.in-view,
+  .js-anim .pop-card.in-view,
+  .js-anim .crowd-panel.in-view,
+  .js-anim .share-panel.in-view,
+  .js-anim .growth-tips.in-view {
+    opacity: 1;
+    transform: none;
+  }
+  .js-anim .crowd-panel:not(.in-view) .crowd-silhouette { animation-play-state: paused; }
+  .js-anim .growth-tip-card,
+  .js-anim .research-sources li {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
+  }
+  .js-anim .growth-tips.in-view .growth-tip-card,
+  .js-anim .growth-tips.in-view .research-sources li { opacity: 1; transform: none; }
+  .js-anim .growth-tips.in-view .growth-tip-card:nth-child(1) { transition-delay: 200ms; }
+  .js-anim .growth-tips.in-view .growth-tip-card:nth-child(2) { transition-delay: 280ms; }
+  .js-anim .growth-tips.in-view .research-sources li:nth-child(1) { transition-delay: 360ms; }
+  .js-anim .growth-tips.in-view .research-sources li:nth-child(2) { transition-delay: 440ms; }
+  .js-anim .growth-tips.in-view .research-sources li:nth-child(3) { transition-delay: 520ms; }
+  .js-anim .growth-tips.in-view .research-sources li:nth-child(4) { transition-delay: 600ms; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(var(--fu, 12px)); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes strokeDraw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  @keyframes stampIn {
+    from { opacity: 0; transform: scale(1.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes slamCard {
+    0% { opacity: 0; transform: scale(1.08) rotate(-1.2deg); }
+    55% { opacity: 1; transform: scale(0.985) rotate(0.2deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  @keyframes impactFlash {
+    from { opacity: 0.9; }
+    to { opacity: 0; }
+  }
+
+  @keyframes impactLines {
+    from { opacity: 0.5; transform: scale(0.4); }
+    to { opacity: 0; transform: scale(1.3); }
+  }
+
+  @keyframes shineSweep {
+    from { transform: translateX(-150%) skewX(-20deg); }
+    to { transform: translateX(450%) skewX(-20deg); }
+  }
+
+  @keyframes tickIn {
+    from { opacity: 0.35; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   @keyframes pageDrop {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
@@ -859,9 +1038,14 @@
     *, *::before, *::after {
       animation-duration: 1ms !important;
       animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
       scroll-behavior: auto !important;
       transition-duration: 1ms !important;
+      transition-delay: 0ms !important;
     }
+    .stat-card > .impact-lines,
+    .stat-card::after,
+    .go::after { display: none !important; }
   }
 </style>
 </head>
@@ -880,23 +1064,23 @@
       <rect class="scene-frame" x="1" y="1" width="618" height="178" rx="0" />
       <path class="scene-grid" d="M20 145 H600" />
       <path class="scene-grid" d="M40 30 V150" />
-      <path class="scene-ruler" d="M80 130 L80 30" />
-      <path class="scene-ruler" d="M80 30 L470 30" />
-      <path class="scene-ruler" d="M80 130 L470 130" />
-      <path class="scene-ruler" d="M90 126 L90 34" />
-      <path class="scene-ruler" d="M100 126 L100 34" />
-      <path class="scene-ruler" d="M110 126 L110 34" />
-      <path class="scene-ruler" d="M120 126 L120 34" />
-      <path class="scene-ruler" d="M130 126 L130 34" />
-      <path class="scene-ruler" d="M140 126 L140 34" />
-      <path class="scene-ruler" d="M150 126 L150 34" />
-      <path class="scene-ruler" d="M160 126 L160 34" />
-      <path class="scene-ruler" d="M170 126 L170 34" />
-      <path class="scene-ruler" d="M180 126 L180 34" />
-      <path class="scene-ruler" d="M190 126 L190 34" />
-      <path class="scene-ruler" d="M200 126 L200 34" />
-      <text class="scene-text" x="350" y="72">HEIGHT</text>
-      <text class="scene-text" x="355" y="105">CHECK</text>
+      <path class="scene-ruler" pathLength="1" style="--i:0" d="M80 130 L80 30" />
+      <path class="scene-ruler" pathLength="1" style="--i:1" d="M80 30 L470 30" />
+      <path class="scene-ruler" pathLength="1" style="--i:2" d="M80 130 L470 130" />
+      <path class="scene-ruler" pathLength="1" style="--i:3" d="M90 126 L90 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:4" d="M100 126 L100 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:5" d="M110 126 L110 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:6" d="M120 126 L120 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:7" d="M130 126 L130 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:8" d="M140 126 L140 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:9" d="M150 126 L150 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:10" d="M160 126 L160 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:11" d="M170 126 L170 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:12" d="M180 126 L180 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:13" d="M190 126 L190 34" />
+      <path class="scene-ruler" pathLength="1" style="--i:14" d="M200 126 L200 34" />
+      <text class="scene-text" style="--d:600ms" x="350" y="72">HEIGHT</text>
+      <text class="scene-text" style="--d:680ms" x="355" y="105">CHECK</text>
       <ellipse class="scene-head" cx="250" cy="92" rx="30" ry="30" />
       <path class="scene-person" d="M250 124 L250 105 L240 132 L260 132" />
       <path class="scene-person" d="M250 124 L230 140 L260 140" />
@@ -905,44 +1089,44 @@
       <path class="scene-person" d="M235 118 L205 96" />
       <path class="scene-person" d="M263 118 L294 100" />
       <path class="scene-person" d="M225 150 L205 154" />
-      <path class="scene-ruler" d="M205 150 L295 150" />
-      <path class="scene-ruler" d="M205 150 L210 150" />
-      <path class="scene-ruler" d="M215 150 L217 145" />
-      <path class="scene-ruler" d="M225 150 L225 145" />
-      <path class="scene-ruler" d="M235 150 L235 145" />
-      <path class="scene-ruler" d="M245 150 L245 145" />
-      <path class="scene-ruler" d="M255 150 L255 145" />
-      <path class="scene-ruler" d="M265 150 L265 145" />
-      <path class="scene-ruler" d="M275 150 L275 145" />
-      <path class="scene-ruler" d="M285 150 L285 145" />
-      <path class="scene-ruler" d="M295 150 L295 145" />
-      <path class="scene-ruler" d="M305 150 L305 145" />
-      <text class="scene-text" x="480" y="142">CM</text>
+      <path class="scene-ruler" pathLength="1" style="--i:15" d="M205 150 L295 150" />
+      <path class="scene-ruler" pathLength="1" style="--i:16" d="M205 150 L210 150" />
+      <path class="scene-ruler" pathLength="1" style="--i:17" d="M215 150 L217 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:18" d="M225 150 L225 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:19" d="M235 150 L235 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:20" d="M245 150 L245 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:21" d="M255 150 L255 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:22" d="M265 150 L265 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:23" d="M275 150 L275 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:24" d="M285 150 L285 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:25" d="M295 150 L295 145" />
+      <path class="scene-ruler" pathLength="1" style="--i:26" d="M305 150 L305 145" />
+      <text class="scene-text" style="--d:760ms" x="480" y="142">CM</text>
     </svg>
   </section>
  
-  <div class="hero-row">
-    <span class="manga-kicker">Height Twin Mode</span>
-    <span class="hero-code">Platform 09</span>
-  </div>
-
   <h1>How rare is<br>your height?</h1>
   <p class="lede">How many people until you meet someone within ±1cm of your height?</p>
  
   <div class="input-card">
-    <div class="seg" id="genderSeg">
+    <div class="seg" id="genderSeg" data-active="male">
       <button class="active" data-val="male">Male</button>
       <button data-val="female">Female</button>
     </div>
 
     <div class="slider-block">
-      <div class="slider-readout"><span id="cmVal">170</span><span class="unit" id="unitLabel">cm</span></div>
-      <input type="range" id="heightSlider" min="140" max="274" value="170" step="1">
-      <div class="ticks"><span>140</span><span>160</span><span>180</span><span>205</span><span>274</span></div>
+      <div class="slider-readout"><span id="cmVal">170</span><span class="unit" id="unitLabel">cm</span>
+        <div class="unit-toggle" id="unitToggle" role="group" aria-label="Height unit">
+          <button type="button" class="active" data-unit="cm" aria-pressed="true">cm</button>
+          <button type="button" data-unit="ft" aria-pressed="false">ft</button>
+        </div>
+      </div>
+      <input type="range" id="heightSlider" min="130" max="220" value="170" step="1">
+      <div class="ticks" id="ticks"></div>
     </div>
  
     <div class="field">
-      <label>State (optional)</label>
+      <label for="stateSelect">State (optional)</label>
       <select id="stateSelect"><option value="">National</option></select>
     </div>
  
@@ -951,13 +1135,14 @@
  
   <div id="results">
     <div class="stat-card">
+      <span class="impact-lines" aria-hidden="true"></span>
       <div class="stat-tag" id="rHeader">170CM · MALE</div>
       <div class="stat-big" id="rBig">—</div>
       <div class="stat-sub" id="rSub">—</div>
       <div class="stat-metrics">
-        <div class="m"><div class="k">Rarity</div><div class="v" id="mRarity">—</div></div>
-        <div class="m"><div class="k">Vs. average</div><div class="v" id="mDiff">—</div></div>
-        <div class="m"><div class="k">Group mean</div><div class="v" id="mMean">—</div></div>
+        <div class="m" style="--i:0"><div class="k">Rarity</div><div class="v" id="mRarity">—</div></div>
+        <div class="m" style="--i:1"><div class="k">Vs. average</div><div class="v" id="mDiff">—</div></div>
+        <div class="m" style="--i:2"><div class="k">Group mean</div><div class="v" id="mMean">—</div></div>
       </div>
     </div>
  
@@ -983,7 +1168,7 @@
 
       <div class="crowd-control">
         <div class="crowd-slider-wrap">
-          <input type="range" id="crowdSlider" min="10" max="10000" value="100" step="10">
+          <input type="range" id="crowdSlider" min="1" max="4" step="0.01" value="2">
           <div class="range-markers">
             <span>10</span>
             <span>100</span>
@@ -999,8 +1184,9 @@
           <div class="v" id="heightTwinChance">—</div>
         </div>
         <div class="crowd-stat">
-          <div class="k">Any two match</div>
+          <div class="k">Any two people match</div>
           <div class="v" id="anyPairChance">—</div>
+          <div class="d">Chance that some pair in the crowd is within ±1cm of each other.</div>
         </div>
       </div>
       <div class="crowd-note" id="crowdNote">Reveal your rank and step onto the platform.</div>
@@ -1010,7 +1196,9 @@
       <div class="share-title">Post your height card</div>
       <div class="share-grid">
         <button class="share-btn primary" onclick="postToX()">Post to X</button>
-        <button class="share-btn" onclick="saveImage()">Save Stats Card</button>
+        <button class="share-btn" id="shareCardBtn" onclick="shareImage()">Share card</button>
+        <button class="share-btn" onclick="shareLink()">Copy link</button>
+        <button class="share-btn" onclick="saveImage()">Save stats card</button>
       </div>
       <div class="share-confirm" id="shareConfirm"></div>
     </div>
@@ -1021,10 +1209,10 @@
         <div class="growth-tip-card">
           <h3>Source base</h3>
           <ul>
-            <li>NFHS-5 / India DHS 2019-21 is the main survey reference.</li>
+            <li>Height averages come from India's National Family Health Survey (NFHS).</li>
             <li>National averages use roughly 165cm for men and 152cm for women.</li>
-            <li>Male state comparisons are hardcoded approximate means.</li>
-            <li>Female state comparisons are not shown until matching data is added.</li>
+            <li>State averages are predicted height at age 20 from NFHS-3 (2005-06), from Deaton (2008).</li>
+            <li>Telangana uses Andhra Pradesh's figure, as it was one state then.</li>
           </ul>
         </div>
         <div class="growth-tip-card">
@@ -1043,43 +1231,176 @@
           <li><a href="https://www.dhsprogram.com/publications/publication-FR375-DHS-Final-Reports.cfm" target="_blank" rel="noopener noreferrer">NFHS-5 / India DHS 2019-21 final report</a></li>
           <li><a href="https://www.data.gov.in/resource/all-india-and-stateut-wise-factsheets-national-family-health-survey-nfhs-5-2019-2021" target="_blank" rel="noopener noreferrer">NFHS-5 state factsheet data</a></li>
           <li><a href="https://pubmed.ncbi.nlm.nih.gov/21560461/" target="_blank" rel="noopener noreferrer">Published study on Indian height variation</a></li>
+          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2630164/" target="_blank" rel="noopener noreferrer">Deaton (2008): adult heights in India by state</a></li>
         </ul>
       </div>
     </section>
   </div>
 </div>
 
-<audio id="music" src="materials/comp.mp3" loop preload="auto"></audio>
+<audio id="music" src="materials/comp.mp3" loop preload="none"></audio>
  
 <canvas id="cardCanvas" width="1000" height="1250" style="display:none;"></canvas>
  
 <script>
 const NATIONAL = { male: { mean: 165.0, sd: 6.5 }, female: { mean: 152.0, sd: 6.0 } };
+// Predicted height at age 20, NFHS-3 (2005-06), Deaton (2008). Telangana uses Andhra Pradesh.
 const STATE_MALE_MEAN = {
-  Punjab: 172, Kerala: 169, Goa: 169, Haryana: 171, Delhi: 169,
-  Rajasthan: 168, Gujarat: 167, Maharashtra: 166, Karnataka: 166,
-  TamilNadu: 165, AndhraPradesh: 165, Telangana: 165, WestBengal: 164,
-  UttarPradesh: 164, MadhyaPradesh: 163, Odisha: 162, Bihar: 163,
-  Jharkhand: 162, Assam: 163, Chhattisgarh: 162,
+  'Andhra Pradesh': 165.0,
+  'Arunachal Pradesh': 160.5,
+  'Assam': 163.6,
+  'Bihar': 163.8,
+  'Chhattisgarh': 163.9,
+  'Delhi': 165.8,
+  'Goa': 166.2,
+  'Gujarat': 166.3,
+  'Haryana': 168.1,
+  'Himachal Pradesh': 167.1,
+  'Jammu & Kashmir': 168.3,
+  'Jharkhand': 162.7,
+  'Karnataka': 166.0,
+  'Kerala': 168.3,
+  'Madhya Pradesh': 165.7,
+  'Maharashtra': 166.1,
+  'Manipur': 163.5,
+  'Meghalaya': 157.2,
+  'Mizoram': 163.3,
+  'Nagaland': 163.1,
+  'Odisha': 163.0,
+  'Punjab': 168.6,
+  'Rajasthan': 167.5,
+  'Sikkim': 160.7,
+  'Tamil Nadu': 165.8,
+  'Telangana': 165.0,
+  'Tripura': 161.6,
+  'Uttar Pradesh': 164.6,
+  'Uttarakhand': 165.4,
+  'West Bengal': 164.6,
 };
 const STATE_FEMALE_MEAN = {
-  Punjab: 160, Kerala: 158, Goa: 158, Haryana: 159, Delhi: 158,
-  Rajasthan: 157, Gujarat: 156, Maharashtra: 156, Karnataka: 156,
-  TamilNadu: 155, AndhraPradesh: 155, Telangana: 155, WestBengal: 154,
-  UttarPradesh: 154, MadhyaPradesh: 153, Odisha: 152, Bihar: 153,
-  Jharkhand: 152, Assam: 153, Chhattisgarh: 152,
+  'Andhra Pradesh': 152.3,
+  'Arunachal Pradesh': 151.0,
+  'Assam': 150.6,
+  'Bihar': 150.4,
+  'Chhattisgarh': 151.8,
+  'Delhi': 153.6,
+  'Goa': 152.4,
+  'Gujarat': 152.9,
+  'Haryana': 154.8,
+  'Himachal Pradesh': 153.9,
+  'Jammu & Kashmir': 154.9,
+  'Jharkhand': 150.2,
+  'Karnataka': 152.7,
+  'Kerala': 154.6,
+  'Madhya Pradesh': 152.5,
+  'Maharashtra': 152.5,
+  'Manipur': 152.3,
+  'Meghalaya': 149.1,
+  'Mizoram': 152.0,
+  'Nagaland': 152.5,
+  'Odisha': 151.0,
+  'Punjab': 154.6,
+  'Rajasthan': 154.6,
+  'Sikkim': 151.7,
+  'Tamil Nadu': 153.4,
+  'Telangana': 152.3,
+  'Tripura': 150.2,
+  'Uttar Pradesh': 150.7,
+  'Uttarakhand': 153.1,
+  'West Bengal': 151.1,
 };
 const INDIA_ADULTS = { male: 500000000, female: 480000000 }; // rough adult population order-of-magnitude
  
 let currentGender = 'male';
 let currentState = '';
 let lastResult = null;
+
+// ---- motion helpers: reduced-motion flag, replayAnim, countUp, scroll-in observer ----
+document.documentElement.classList.add('js-anim');
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const statCard = document.querySelector('.stat-card');
+const popN = document.getElementById('popN');
+const readoutEl = document.querySelector('.slider-readout');
+
+// restart a CSS animation by removing the class, forcing reflow, re-adding it
+function replayAnim(el, cls) {
+  el.classList.remove(cls);
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+// ease-out-cubic count from 0 to `to`; render(value, isFinal). One running count per `key` element.
+function countUp(key, { to, duration = 900, delay = 0, render, done }) {
+  if (key._cu) key._cu.cancel();
+  let raf = 0, timer = 0, safety = 0, cancelled = false, finished = false;
+  const finish = () => {
+    if (finished || cancelled) return;
+    finished = true; clearTimeout(safety); cancelAnimationFrame(raf);
+    key._cu = null; render(to, true); if (done) done();
+  };
+  // background tabs pause requestAnimationFrame: skip the count there
+  if (REDUCED || document.hidden) { finish(); return; }
+  render(0, false);
+  const start = () => {
+    const t0 = performance.now();
+    const step = now => {
+      if (cancelled || finished) return;
+      const p = Math.min(1, (now - t0) / duration);
+      if (p < 1) { render(to * (1 - Math.pow(1 - p, 3)), false); raf = requestAnimationFrame(step); }
+      else finish();
+    };
+    raf = requestAnimationFrame(step);
+  };
+  if (delay) timer = setTimeout(start, delay); else start();
+  // safety net: if frames stall (tab hidden mid-count), still land on the final value
+  safety = setTimeout(finish, delay + duration + 250);
+  key._cu = { cancel() { cancelled = true; clearTimeout(timer); clearTimeout(safety); cancelAnimationFrame(raf); key._cu = null; } };
+}
+
+// count the numeric part of #popN ("3.2 crore", "45,210") and keep the unit suffix and inner <span>
+function animatePopCount() {
+  const full = popN.dataset.final;
+  const node = popN.firstChild;
+  if (!full || !node || node.nodeType !== 3) return;
+  const m = full.match(/^([\d,]+(?:\.\d+)?)(.*)$/);
+  if (!m) return;
+  const to = parseFloat(m[1].replace(/,/g, ''));
+  const dec = (m[1].split('.')[1] || '').length;
+  countUp(popN, {
+    to,
+    duration: 900,
+    render: (v, final) => {
+      node.nodeValue = final ? full : (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-IN')) + m[2];
+    },
+  });
+}
+
+// scroll-in sections: one observer, each target fires once
+const scrollTargets = document.querySelectorAll('#results h2, #results .h2-sub, .pop-card, .crowd-panel, .share-panel, .growth-tips');
+function markInView(el) {
+  el.classList.add('in-view');
+  if (el.classList.contains('pop-card')) animatePopCount();
+}
+if (REDUCED || !('IntersectionObserver' in window)) {
+  scrollTargets.forEach(el => el.classList.add('in-view'));
+} else {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { markInView(e.target); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  scrollTargets.forEach(el => io.observe(el));
+}
+// ---- end motion helpers ----
  
 const genderSeg = document.getElementById('genderSeg');
+function setGenderUI(val) {
+  genderSeg.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.val === val));
+  genderSeg.dataset.active = val;
+}
 genderSeg.querySelectorAll('button').forEach(btn => {
   btn.addEventListener('click', () => {
-    genderSeg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
+    setGenderUI(btn.dataset.val);
     currentGender = btn.dataset.val;
     renderStateOptions();
   });
@@ -1092,7 +1413,7 @@ function renderStateOptions() {
   Object.keys(map).forEach(s => {
     const o = document.createElement('option');
     o.value = s;
-    o.textContent = s.replace(/([A-Z])/g, ' $1').trim();
+    o.textContent = s;
     sel.appendChild(o);
   });
   sel.disabled = false;
@@ -1109,12 +1430,57 @@ const crowdSlider = document.getElementById('crowdSlider');
 const crowdSilhouettes = document.getElementById('crowdSilhouettes');
 
 slider.addEventListener('input', renderHeightReadout);
-crowdSlider.addEventListener('input', updateCrowdScene);
+crowdSlider.addEventListener('input', () => updateCrowdScene());
+
+const SLIDER_MIN = 130, SLIDER_MAX = 220;
+let heightUnit = 'cm';
+try { if (localStorage.getItem('heightUnit') === 'ft') heightUnit = 'ft'; } catch (e) {}
+
+function fmtCm(v) { return String(+Number(v).toFixed(1)); }
+function fmtFtIn(cm) {
+  const total = Math.round(cm / 2.54);
+  return Math.floor(total / 12) + "'" + (total % 12) + '"';
+}
+function fmtHeightBoth(cm) { return Math.round(cm) + 'CM (' + fmtFtIn(cm) + ')'; }
 
 function formatHeightReadout(cm) {
+  if (heightUnit === 'ft') {
+    unitLabel.textContent = '';
+    return fmtFtIn(cm);
+  }
   unitLabel.textContent = 'cm';
   return Math.round(cm);
 }
+
+function buildTicks() {
+  const ticksEl = document.getElementById('ticks');
+  const list = heightUnit === 'ft'
+    ? [[137.16, "4'6\""], [152.4, "5'0\""], [167.64, "5'6\""], [182.88, "6'0\""], [198.12, "6'6\""], [213.36, "7'0\""]]
+    : [130, 150, 170, 190, 220].map(v => [v, String(v)]);
+  ticksEl.innerHTML = '';
+  list.forEach(([v, label], i) => {
+    const t = document.createElement('span');
+    t.style.position = 'absolute';
+    t.style.left = ((v - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN) * 100) + '%';
+    t.style.transform = i === 0 && heightUnit === 'cm' ? 'none' : (i === list.length - 1 && heightUnit === 'cm' ? 'translateX(-100%)' : 'translateX(-50%)');
+    t.textContent = label;
+    ticksEl.appendChild(t);
+  });
+}
+
+const unitToggle = document.getElementById('unitToggle');
+function setHeightUnit(unit, persist) {
+  heightUnit = unit === 'ft' ? 'ft' : 'cm';
+  unitToggle.querySelectorAll('button').forEach(b => {
+    const on = b.dataset.unit === heightUnit;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  if (persist) { try { localStorage.setItem('heightUnit', heightUnit); } catch (e) {} }
+  buildTicks();
+  renderHeightReadout();
+}
+unitToggle.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setHeightUnit(b.dataset.unit, true)));
 
 function getHeightCm() {
   return parseFloat(slider.value);
@@ -1124,12 +1490,13 @@ function renderHeightReadout() {
   const cm = getHeightCm();
   const display = formatHeightReadout(cm);
   cmVal.textContent = display;
-  cmVal.parentElement.classList.remove('pop');
-  void cmVal.parentElement.offsetWidth;
-  cmVal.parentElement.classList.add('pop');
+  // vertical tick, throttled so fast dragging never leaves the number mid-fade
+  const now = performance.now();
+  if (now - lastTick > 140) { lastTick = now; replayAnim(readoutEl, 'pop'); }
 }
+let lastTick = 0;
 
-renderHeightReadout();
+setHeightUnit(heightUnit, false);
 loadSharedResult();
  
 const soundToggle = document.getElementById('soundToggle');
@@ -1220,51 +1587,74 @@ function reveal() {
   const diff = Math.round((height - mean) * 10) / 10;
   const groupLabel = currentGender === 'male' ? 'men' : 'women';
   const groupDisplay = currentGender === 'male' ? 'Indian men' : 'Indian women';
-  const refLabel = currentState ? currentState.replace(/([A-Z])/g, ' $1').trim() : 'India';
+  const refLabel = currentState || 'India';
   const standing = getStanding(percentile);
+  // "Indian women" nationally, "Punjab women" for a state
+  const audience = currentState ? refLabel + ' ' + groupLabel : groupDisplay;
 
-  lastResult = { height, mean, sd, percentile, taller, oneInX, diff, groupLabel, refLabel, standing, groupDisplay };
+  lastResult = { height, mean, sd, percentile, taller, oneInX, diff, groupLabel, refLabel, standing, groupDisplay, audience, gender: currentGender, state: currentState };
 
-  const heightLabel = Math.round(height) + 'CM';
+  const heightLabel = fmtHeightBoth(height);
   document.getElementById('rHeader').textContent = heightLabel + ' · ' + currentGender.toUpperCase() + ' · ' + standing.tier;
   document.getElementById('rBig').textContent = standing.share + '%';
   document.getElementById('rSub').textContent =
-    standing.direction + ' than about ' + standing.share + '% of ' + refLabel + ' ' + groupDisplay + '.';
+    standing.direction + ' than about ' + standing.share + '% of ' + audience + '.';
+  document.getElementById('mRarity').textContent = standing.tail.toUpperCase() + ' 1 in ' + oneInX.toLocaleString('en-IN');
+  document.getElementById('mDiff').textContent = (diff >= 0 ? '+' : '') + fmtCm(diff) + ' cm';
+  document.getElementById('mMean').textContent = fmtCm(mean) + ' cm';
   const natMean = NATIONAL[currentGender].mean;
-  const tallestState = currentGender === 'male' ? Math.max(...Object.values(STATE_MALE_MEAN)) : null;
-  const shortestState = currentGender === 'male' ? Math.min(...Object.values(STATE_MALE_MEAN)) : null;
-  const tallestName = currentGender === 'male' ? Object.keys(STATE_MALE_MEAN).find(k => STATE_MALE_MEAN[k] === tallestState) : null;
-  const shortestName = currentGender === 'male' ? Object.keys(STATE_MALE_MEAN).find(k => STATE_MALE_MEAN[k] === shortestState) : null;
+  const tallestState = Math.max(...Object.values(stateMeanMap));
+  const shortestState = Math.min(...Object.values(stateMeanMap));
+  const tallestName = Object.keys(stateMeanMap).find(k => stateMeanMap[k] === tallestState);
+  const shortestName = Object.keys(stateMeanMap).find(k => stateMeanMap[k] === shortestState);
  
   const points = [
     { name: height + 'cm', tag: 'You', value: normalPdf(height, natMean, sd) * 100000, you: true },
-    { name: natMean + 'cm', tag: 'National average', value: normalPdf(natMean, natMean, sd) * 100000 },
+    { name: fmtCm(natMean) + 'cm', tag: 'National average', value: normalPdf(natMean, natMean, sd) * 100000 },
   ];
-  if (currentGender === 'male') {
-    points.push({ name: tallestState + 'cm', tag: tallestName.replace(/([A-Z])/g, ' $1').trim() + ' average (tallest)', value: normalPdf(tallestState, natMean, sd) * 100000 });
-    points.push({ name: shortestState + 'cm', tag: shortestName.replace(/([A-Z])/g, ' $1').trim() + ' average (shortest)', value: normalPdf(shortestState, natMean, sd) * 100000 });
-  }
+  points.push({ name: fmtCm(tallestState) + 'cm', tag: tallestName + ' average (tallest)', value: normalPdf(tallestState, natMean, sd) * 100000 });
+  points.push({ name: fmtCm(shortestState) + 'cm', tag: shortestName + ' average (shortest)', value: normalPdf(shortestState, natMean, sd) * 100000 });
   const maxVal = Math.max(...points.map(p => p.value));
   const barsEl = document.getElementById('bars');
+  barsEl.querySelectorAll('.val').forEach(v => { if (v._cu) v._cu.cancel(); });
   barsEl.innerHTML = '';
-  points.forEach(p => {
+  points.forEach((p, idx) => {
+    const rowDelay = 500 + idx * 90;
     const row = document.createElement('div');
     row.className = 'bar-row';
     row.innerHTML =
       '<div class="bar-label"><span><span class="name">' + p.name + '</span> <span class="tag">' + p.tag + '</span></span>' +
       '<span class="val">' + Math.round(p.value) + '</span></div>' +
-      '<div class="bar-track"><div class="bar-fill' + (p.you ? ' you' : '') + '" style="width:' + (p.value / maxVal * 100) + '%"></div></div>';
+      '<div class="bar-track"><div class="bar-fill' + (p.you ? ' you' : '') + '" style="width:' + (p.value / maxVal * 100) + '%;animation-delay:' + rowDelay + 'ms"></div></div>';
+    row.style.animationDelay = rowDelay + 'ms';
     barsEl.appendChild(row);
+    const valEl = row.querySelector('.val');
+    const target = Math.round(p.value);
+    countUp(valEl, { to: target, duration: 600, delay: rowDelay, render: v => { valEl.textContent = Math.round(v); } });
   });
  
   // ---- population estimate ----
   const density = normalPdf(height, natMean, sd); // per cm
   const bandCount = Math.round(density * 2 * INDIA_ADULTS[currentGender]); // ±1cm band
-  document.getElementById('popN').innerHTML = formatCount(bandCount) + '<span>within ±1cm of you</span>';
-  updateCrowdScene();
+  if (popN._cu) popN._cu.cancel();
+  popN.dataset.final = formatCount(bandCount);
+  popN.innerHTML = popN.dataset.final + '<span>within ±1cm of you</span>';
+  const popCard = popN.closest('.pop-card');
+  if (popCard.classList.contains('in-view')) animatePopCount();
+  updateCrowdScene(true);
  
   document.getElementById('shareConfirm').textContent = '';
   document.getElementById('results').classList.add('show');
+
+  // hero moment: card slam + impact, big number count-up (staggered children are CSS, keyed to .slam)
+  replayAnim(statCard, 'slam');
+  const rBig = document.getElementById('rBig');
+  countUp(rBig, {
+    to: standing.share,
+    duration: 900,
+    delay: 80,
+    render: (v, final) => { rBig.textContent = final ? standing.share + '%' : v.toFixed(1) + '%'; },
+  });
   document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
  
@@ -1284,11 +1674,10 @@ function estimatePairBandChance(mean, sd, crowdSize) {
   return 1 - Math.exp(-pairs * sameBandMass);
 }
 
-function updateCrowdScene() {
+function updateCrowdScene(stagger) {
   if (!lastResult) return;
 
-  const crowdSize = Math.min(10000, Math.max(10, Number(crowdSlider.value) || 10));
-  crowdSlider.value = crowdSize;
+  const crowdSize = Math.min(10000, Math.max(10, Math.round(Math.pow(10, Number(crowdSlider.value) || 2))));
 
   const { height, mean, sd, refLabel, groupLabel, groupDisplay } = lastResult;
   const yourBand = probabilityBetween(height - 1, height + 1, mean, sd);
@@ -1301,35 +1690,33 @@ function updateCrowdScene() {
 
   document.getElementById('heightTwinChance').textContent = formatPct(heightTwinPct);
   document.getElementById('anyPairChance').textContent = formatPct(anyPair * 100);
-  document.getElementById('crowdNote').textContent = crowdProbabilityText + ' About ' + formatCount(crowdForHalf) + ' ' + refLabel + ' ' + groupDisplay + ' gives a 50-50 shot of someone landing within ±1cm of your height.';
+  const halfOk = yourBand > 0 && isFinite(crowdForHalf) && crowdForHalf > 0;
+  document.getElementById('crowdNote').textContent = crowdProbabilityText + (halfOk
+    ? ' About ' + formatCount(crowdForHalf) + ' ' + lastResult.audience + ' gives a 50-50 shot of someone landing within ±1cm of your height.'
+    : ' Your height is so rare that even all of India may not hold a ±1cm twin.');
 
-  drawCrowdSilhouettes(crowdSize);
+  drawCrowdSilhouettes(crowdSize, stagger);
 }
 
-function drawCrowdSilhouettes(crowdSize) {
+function drawCrowdSilhouettes(crowdSize, stagger) {
   const total = Math.min(80, Math.max(8, Math.round(8 + Math.sqrt(crowdSize) / 3)));
-  const visible = Math.min(80, Math.max(8, Math.round(crowdSize / 150)));
-  const activeIndex = Math.min(visible - 1, Math.max(0, Math.round((visible * 0.72))));
+  const activeIndex = Math.min(total - 1, Math.round(total * 0.72));
   crowdSilhouettes.innerHTML = '';
 
   for (let i = 0; i < total; i++) {
     const dot = document.createElement('span');
     dot.className = 'crowd-silhouette';
+    if (stagger) dot.style.animationDelay = (i * 18) + 'ms';
     dot.style.setProperty('--h', String(22 + ((i % 6) * 5)) + 'px');
     dot.style.height = String(22 + ((i % 6) * 5)) + 'px';
     dot.style.width = String(8 + ((i % 4) * 2)) + 'px';
     dot.style.opacity = String(0.68 + ((i % 4) * 0.08));
     if (i === activeIndex) {
       dot.classList.add('match');
-      dot.style.setProperty('--h', '36px');
+      dot.style.height = '36px';
     }
     crowdSilhouettes.appendChild(dot);
   }
-}
- 
-function resetForm() {
-  document.getElementById('results').classList.remove('show');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
  
 // ---- share/card actions ----
@@ -1354,14 +1741,14 @@ function drawStatsCard(ctx, result) {
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 34px Sora, sans-serif';
-  ctx.fillText(height + 'CM · ' + (groupLabel === 'men' ? 'MALE' : 'FEMALE'), 60, 170);
+  ctx.fillText(fmtHeightBoth(height) + ' · ' + (groupLabel === 'men' ? 'MALE' : 'FEMALE'), 60, 170);
 
   ctx.font = '800 150px Sora, sans-serif';
   ctx.fillText(standing.share + '%', 60, 400);
 
   ctx.font = '500 30px Inter, sans-serif';
   ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  const subText = standing.direction + ' than about ' + standing.share + '% of ' + refLabel + ' ' + groupDisplay;
+  const subText = standing.direction + ' than about ' + standing.share + '% of ' + result.audience;
   wrapText(ctx, subText, 60, 460, 860, 40);
 
   ctx.strokeStyle = 'rgba(255,255,255,0.15)';
@@ -1369,8 +1756,8 @@ function drawStatsCard(ctx, result) {
 
   const stats = [
     ['RARITY', standing.tail.toUpperCase() + ' 1 in ' + oneInX],
-    ['VS. AVERAGE', (diff >= 0 ? '+' : '') + diff + ' cm'],
-    ['GROUP MEAN', mean + ' cm'],
+    ['VS. AVERAGE', (diff >= 0 ? '+' : '') + fmtCm(diff) + ' cm'],
+    ['GROUP MEAN', fmtCm(mean) + ' cm'],
   ];
   let sx = 60;
   stats.forEach(([k, v]) => {
@@ -1385,84 +1772,9 @@ function drawStatsCard(ctx, result) {
 
   ctx.fillStyle = 'rgba(255,255,255,0.4)';
   ctx.font = '500 22px Inter, sans-serif';
-  ctx.fillText('https://height-twin.vercel.app/', 60, 1180);
+  ctx.fillText('https://checkyourheight.vercel.app/', 60, 1180);
 }
 
-function drawClassicCard(ctx, result) {
-  const { height, oneInX, diff, mean, groupLabel, refLabel, standing } = result;
-  const standingLabel = standing.direction.toUpperCase() + ' THAN';
-
-  ctx.clearRect(0, 0, 1000, 1250);
-  ctx.fillStyle = '#f7f7f6';
-  ctx.fillRect(0, 0, 1000, 1250);
-
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(20, 20, 960, 1210);
-  ctx.setLineDash([4, 6]);
-  ctx.strokeRect(40, 40, 920, 1170);
-  ctx.setLineDash([]);
-
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#111111';
-  ctx.font = '900 84px Arial';
-  ctx.fillText('HEIGHT', 50, 118);
-  ctx.fillText('RANK', 50, 205);
-
-  ctx.fillStyle = '#111111';
-  ctx.fillRect(50, 250, 450, 250);
-
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '900 150px Arial';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(standing.share + '%', 275, 315);
-
-  ctx.font = '900 30px Arial';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'alphabetic';
-  ctx.fillText('RARE SCORE', 275, 390);
-
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#111111';
-  ctx.font = '900 42px Arial';
-  ctx.fillText(Math.round(height) + 'CM · ' + (groupLabel === 'men' ? 'MALE' : 'FEMALE'), 560, 300);
-
-  ctx.font = '900 24px Arial';
-  ctx.fillText(standingLabel, 560, 360);
-  ctx.font = '900 54px Arial';
-  ctx.fillText(standing.share + '%', 560, 425);
-
-  ctx.font = '700 26px Arial';
-  wrapText(ctx, 'of ' + refLabel + ' ' + groupLabel, 560, 475, 360, 34);
-
-  ctx.strokeStyle = '#111111';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(50, 570);
-  ctx.lineTo(950, 570);
-  ctx.stroke();
-
-  const rows = [
-    ['RARITY', standing.tail + ' 1 in ' + oneInX],
-    ['VS AVG', (diff >= 0 ? '+' : '') + diff + ' cm'],
-    ['MEAN', mean + ' cm'],
-  ];
-  rows.forEach(([label, value], index) => {
-    const y = 665 + index * 125;
-    ctx.font = '900 24px Arial';
-    ctx.fillText(label, 70, y);
-    ctx.font = '900 54px Arial';
-    ctx.fillText(value, 70, y + 58);
-  });
-
-  ctx.font = '900 34px Arial';
-  ctx.fillText('HEIGHT TWIN', 70, 1140);
-  ctx.font = '700 22px Arial';
-  ctx.fillText('https://height-twin.vercel.app/', 70, 1180);
-}
- 
 function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '', cy = y;
@@ -1478,6 +1790,7 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
 }
  
 async function saveImage() {
+  if (document.fonts && document.fonts.ready) { await document.fonts.ready; }
   const c = drawCard();
   if (!c) { alert('Reveal your result first'); return; }
   const link = document.createElement('a');
@@ -1488,6 +1801,7 @@ async function saveImage() {
 }
  
 async function shareImage() {
+  if (document.fonts && document.fonts.ready) { await document.fonts.ready; }
   const c = drawCard();
   if (!c) { alert('Reveal your result first'); return; }
   c.toBlob(async (blob) => {
@@ -1505,7 +1819,7 @@ async function shareImage() {
  
 function buildShareUrl() {
   const publicOrigin = (location.hostname === '127.0.0.1' || location.hostname === 'localhost')
-    ? 'https://height-twin.vercel.app'
+    ? 'https://checkyourheight.vercel.app'
     : location.origin;
 
   const url = new URL(location.pathname, publicOrigin);
@@ -1513,8 +1827,8 @@ function buildShareUrl() {
 
   if (lastResult) {
     params.set('h', Math.round(lastResult.height));
-    params.set('g', currentGender);
-    if (currentState) params.set('s', currentState);
+    params.set('g', lastResult.gender);
+    if (lastResult.state) params.set('s', lastResult.state);
   }
 
   url.search = params.toString();
@@ -1538,7 +1852,7 @@ function postToX() {
   }
 
   const groupDisplay = lastResult.groupDisplay || (lastResult.groupLabel === 'men' ? 'Indian men' : 'Indian women');
-  const text = "I'm " + lastResult.standing.direction.toLowerCase() + " than about " + lastResult.standing.share + "% of " + lastResult.refLabel + " " + groupDisplay + ". How rare is your height?";
+  const text = "I'm " + lastResult.standing.direction.toLowerCase() + " than about " + lastResult.standing.share + "% of " + (lastResult.audience || groupDisplay) + ". How rare is your height?";
 
   const pageUrl = buildShareUrl();
   const xUrl = new URL('https://x.com/intent/tweet');
@@ -1550,6 +1864,15 @@ function postToX() {
   confirm('Posting to X');
 }
  
+(function initShareCard() {
+  let ok = false;
+  try { ok = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'x.png', { type: 'image/png' })] })); } catch (e) {}
+  if (!ok) {
+    document.getElementById('shareCardBtn').hidden = true;
+    document.querySelector('.share-grid').classList.add('three');
+  }
+})();
+
 function confirm(msg) {
   document.getElementById('shareConfirm').textContent = msg;
 }
@@ -1560,12 +1883,10 @@ function loadSharedResult() {
   const gender = params.get('g');
   const state = params.get('s');
 
-  if (!height || height < 140 || height > 274 || !NATIONAL[gender]) return;
+  if (!height || height < SLIDER_MIN || height > SLIDER_MAX || !NATIONAL[gender]) return;
 
   currentGender = gender;
-  genderSeg.querySelectorAll('button').forEach(button => {
-    button.classList.toggle('active', button.dataset.val === gender);
-  });
+  setGenderUI(gender);
 
   const stateMeanMap = gender === 'male' ? STATE_MALE_MEAN : STATE_FEMALE_MEAN;
   currentState = stateMeanMap[state] ? state : '';
