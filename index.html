@@ -2808,7 +2808,7 @@ function postToX() {
 
   const text = t('x.post', { tier: tierName(lastResult).toLocaleUpperCase(lang), sentence: sentenceText(lastResult) });
 
-  const pageUrl = buildShareUrl();
+  const pageUrl = publicOrigin().replace(/^https?:\/\//, ''); // just the site, no result code: X shows it as a plain link
   const xUrl = new URL('https://x.com/intent/tweet');
   // link and hashtags on their own lines, so the post reads cleanly
   xUrl.searchParams.set('text', text + '\n\n' + pageUrl + '\n\n#HeightTwin  #HowRareIsYourHeight');
