@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "Playlist",
+  "music.title": "Mi playlist",
+  "music.close": "Cerrar playlist",
+  "music.note": "Canciones completas para suscriptores de Apple Music; los demás escuchan avances de 30 segundos."
 }

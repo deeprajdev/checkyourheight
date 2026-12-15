@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "قائمة التشغيل",
+  "music.title": "قائمة تشغيلي",
+  "music.close": "إغلاق قائمة التشغيل",
+  "music.note": "الأغاني كاملة لمشتركي Apple Music؛ ويسمع الآخرون مقتطفات مدتها 30 ثانية."
 }

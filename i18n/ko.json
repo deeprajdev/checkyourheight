@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "플레이리스트",
+  "music.title": "내 플레이리스트",
+  "music.close": "플레이리스트 닫기",
+  "music.note": "Apple Music 구독자는 전곡을, 그 외에는 30초 미리 듣기를 들을 수 있어요."
 }

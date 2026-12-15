@@ -113,6 +113,46 @@
     padding: 28px 20px 72px;
   }
 
+  /* ---- music: floating button + Apple Music playlist panel (iframe loads on first open) ---- */
+  .music-fab {
+    position: fixed; inset-inline-end: 22px; bottom: 22px; z-index: 30;
+    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px;
+    border: 3px solid var(--ink); background: var(--accent); color: var(--accent-ink);
+    font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+    box-shadow: 4px 4px 0 var(--ink); cursor: pointer; transform: rotate(-2deg);
+    transition: transform 140ms var(--ease-press), box-shadow 140ms var(--ease-press);
+  }
+  .music-fab:hover { transform: rotate(-2deg) translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
+  .music-fab:active { transform: rotate(-2deg) translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+  .music-fab:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+  .music-fab .note { font-size: 18px; line-height: 1; }
+  .music-fab.playing .note { animation: musicBob 900ms ease-in-out infinite alternate; }
+  @keyframes musicBob { to { transform: translateY(-3px) rotate(8deg); } }
+  .music-panel {
+    position: fixed; inset-inline-end: 22px; bottom: 86px; z-index: 31;
+    width: min(400px, calc(100vw - 28px)); max-height: calc(100vh - 120px); overflow: auto;
+    background: var(--paper); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 0s;
+  }
+  /* closed = invisible but still alive, so the music keeps playing */
+  .music-panel.closed { visibility: hidden; opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: transform 160ms ease-in, opacity 160ms ease-in, visibility 0s linear 160ms; }
+  .music-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: var(--paper); padding: 8px 8px 8px 14px; }
+  .music-head h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .music-close { min-width: 44px; min-height: 44px; border: 3px solid var(--paper); background: var(--ink); color: var(--paper); font-size: 20px; font-weight: 900; cursor: pointer; }
+  .music-close:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
+  .music-frame { display: block; width: 100%; height: 450px; border: 0; background: transparent; }
+  .music-note { margin: 0; padding: 10px 14px 12px; font-size: 13px; font-weight: 600; color: var(--muted); border-top: 3px solid var(--ink); }
+  @media (max-width: 560px) {
+    .music-fab { inset-inline-end: 14px; bottom: 14px; }
+    .music-panel { inset-inline-end: 14px; bottom: 74px; }
+    .music-frame { height: 380px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .music-fab, .music-panel, .music-panel.closed { transition: none; }
+    .music-fab.playing .note { animation: none; }
+  }
+
   /* ---- top bar ---- */
   .topbar {
     display: flex;
@@ -1818,11 +1858,11 @@
   "sound.off": "sound off",
   "sound.on": "sound on",
   "duel.tag": "Duel challenge",
-  "cover.tag": "Worldwide <b>/<\/b> 200 countries",
+  "cover.tag": "Worldwide <b>/</b> 200 countries",
   "h1.1": "How rare",
   "h1.2": "is your",
   "h1.3": "height?",
-  "lede": "<b>Worldwide.<\/b> Pick the world or any country, and see how many people it takes until you meet someone within ±1cm of your height.",
+  "lede": "<b>Worldwide.</b> Pick the world or any country, and see how many people it takes until you meet someone within ±1cm of your height.",
   "step1.tag": "Step 1: your stats",
   "gender.male": "Male",
   "gender.female": "Female",
@@ -1855,8 +1895,8 @@
   "bar.tallest": "{name} average (tallest)",
   "bar.shortest": "{name} average (shortest)",
   "then.tag": "Your height in 1900",
-  "then.line.taller": "Born in 1896, you’d be <b>taller than {share}<\/b> of {audience}.",
-  "then.line.shorter": "Born in 1896, you’d be <b>shorter than {share}<\/b> of {audience}.",
+  "then.line.taller": "Born in 1896, you’d be <b>taller than {share}</b> of {audience}.",
+  "then.line.shorter": "Born in 1896, you’d be <b>shorter than {share}</b> of {audience}.",
   "then.approx": "approx.",
   "then.avg.men.world": "The average man worldwide was {then} cm then, vs {now} cm now.",
   "then.avg.men.in": "The average man in {region} was {then} cm then, vs {now} cm now.",
@@ -1982,15 +2022,15 @@
   "g.truth3.num": "Stand tall",
   "g.truth3.p": "After that, food and exercise cannot add bone length. You can still stand at your full height and protect your bones. Averages do move when living conditions change: in some countries adults gained 16 to 20 cm over a century.",
   "g.still.tag": "Still growing",
-  "g.still.lead": "For kids and teens, the best-proven lever is simple: <strong>do not run short<\/strong> of food, key nutrients or sleep. None of this beats your genes, it helps you reach your own full height.",
+  "g.still.lead": "For kids and teens, the best-proven lever is simple: <strong>do not run short</strong> of food, key nutrients or sleep. None of this beats your genes, it helps you reach your own full height.",
   "g.eat.h": "Eat",
-  "g.eat.1": "<b>Protein, every day.<\/b> Builds bone matrix, muscle and every growing tissue. Eggs, milk, yogurt, cheese, beans and lentils, fish, meat, poultry, tofu and soy.",
-  "g.eat.2": "<b>Calcium.<\/b> The main mineral in bone. Milk, yogurt, cheese, calcium-set tofu, small fish eaten with their bones, leafy greens, sesame.",
-  "g.eat.3": "<b>Vitamin D.<\/b> Lets your body absorb calcium. Sunlight on your skin, oily fish, eggs, fortified milk and cereals.",
-  "g.eat.4": "<b>Zinc.<\/b> Needed for cell growth and repair. Meat, seafood, beans, nuts, seeds, whole grains.",
-  "g.eat.5": "<b>Iron.<\/b> Carries oxygen and fuels energy for growth. Red meat, beans and lentils, leafy greens; vitamin C from fruit and vegetables helps you absorb it.",
-  "g.eat.6": "<b>Vegetables and fruit.<\/b> Vitamins A and C, folate and fibre for healthy growth and immunity.",
-  "g.eat.7": "<b>Do not under-eat for long.<\/b> Poor nutrition is the most direct cause of stunting, and lost height is largely not recovered.",
+  "g.eat.1": "<b>Protein, every day.</b> Builds bone matrix, muscle and every growing tissue. Eggs, milk, yogurt, cheese, beans and lentils, fish, meat, poultry, tofu and soy.",
+  "g.eat.2": "<b>Calcium.</b> The main mineral in bone. Milk, yogurt, cheese, calcium-set tofu, small fish eaten with their bones, leafy greens, sesame.",
+  "g.eat.3": "<b>Vitamin D.</b> Lets your body absorb calcium. Sunlight on your skin, oily fish, eggs, fortified milk and cereals.",
+  "g.eat.4": "<b>Zinc.</b> Needed for cell growth and repair. Meat, seafood, beans, nuts, seeds, whole grains.",
+  "g.eat.5": "<b>Iron.</b> Carries oxygen and fuels energy for growth. Red meat, beans and lentils, leafy greens; vitamin C from fruit and vegetables helps you absorb it.",
+  "g.eat.6": "<b>Vegetables and fruit.</b> Vitamins A and C, folate and fibre for healthy growth and immunity.",
+  "g.eat.7": "<b>Do not under-eat for long.</b> Poor nutrition is the most direct cause of stunting, and lost height is largely not recovered.",
   "g.plate.aria": "Build any plate",
   "g.plate.protein.k": "Protein",
   "g.plate.protein.v": "Egg, beans, fish, meat, tofu or cheese",
@@ -2020,22 +2060,22 @@
   "g.world.oc.k": "Oceania",
   "g.world.oc.v": "Fish and seafood, eggs, milk, lean meat, taro, sweet potato, green vegetables.",
   "g.world.cap": "Eat what is local and affordable. The nutrients matter, not the cuisine.",
-  "g.eat.n1": "<strong>Dairy:<\/strong> pooled controlled trials found about 0.4 cm of extra growth per year for roughly 245 ml of milk a day, stronger in teens and in children who were short for their age. The author rates the evidence as moderate quality.",
-  "g.eat.n2": "<strong>Zinc:<\/strong> in a meta-analysis of 33 trials, zinc supplements raised height gain in prepubertal children, mostly those who started with low height-for-age. It is not a shortcut for well-fed kids.",
-  "g.eat.n3": "<strong>Protein foods:<\/strong> in a trial in Ecuador, one egg a day for 6 months raised length-for-age scores in infants aged 6 to 9 months and cut stunting by 47%. That was in babies, so treat it as a sign that protein matters, not a promise for teens.",
+  "g.eat.n1": "<strong>Dairy:</strong> pooled controlled trials found about 0.4 cm of extra growth per year for roughly 245 ml of milk a day, stronger in teens and in children who were short for their age. The author rates the evidence as moderate quality.",
+  "g.eat.n2": "<strong>Zinc:</strong> in a meta-analysis of 33 trials, zinc supplements raised height gain in prepubertal children, mostly those who started with low height-for-age. It is not a shortcut for well-fed kids.",
+  "g.eat.n3": "<strong>Protein foods:</strong> in a trial in Ecuador, one egg a day for 6 months raised length-for-age scores in infants aged 6 to 9 months and cut stunting by 47%. That was in babies, so treat it as a sign that protein matters, not a promise for teens.",
   "g.sleep.h": "Sleep",
-  "g.sleep.1": "<b>Ages 6 to 12: 9 to 12 hours.<\/b> <b>Ages 13 to 18: 8 to 10 hours<\/b> a night.",
-  "g.sleep.2": "<b>Keep a regular bedtime.<\/b> Growth hormone is released mainly in deep sleep, early in the night.",
+  "g.sleep.1": "<b>Ages 6 to 12: 9 to 12 hours.</b> <b>Ages 13 to 18: 8 to 10 hours</b> a night.",
+  "g.sleep.2": "<b>Keep a regular bedtime.</b> Growth hormone is released mainly in deep sleep, early in the night.",
   "g.sleep.n1": "In a classic study of 8 young adults, a large growth hormone peak started with the onset of deep sleep and lasted 1.5 to 3.5 hours (seen in 7 of 8 people). It moved later when sleep was delayed.",
   "g.sleep.n2": "That shows when the hormone is released. It does not prove that extra sleep makes you taller than your genes allow.",
   "g.move.h": "Move",
-  "g.move.1": "<b>Be active daily.<\/b> Sport, skipping, swimming, basketball: all healthy and fun.",
-  "g.move.2": "<b>Be honest about it:<\/b> training does not make you taller by itself.",
-  "g.move.3": "<b>Supervised strength training is safe.<\/b> It does not stunt growth.",
+  "g.move.1": "<b>Be active daily.</b> Sport, skipping, swimming, basketball: all healthy and fun.",
+  "g.move.2": "<b>Be honest about it:</b> training does not make you taller by itself.",
+  "g.move.3": "<b>Supervised strength training is safe.</b> It does not stunt growth.",
   "g.move.n1": "Active and inactive boys did not differ in adult height or in the timing of the growth spurt, and sport training showed no clear effect on stature.",
   "g.move.n2": "A review of 22 studies of resistance training in children found no effect on height or weight growth. Programs were supervised, with a low instructor-to-child ratio.",
   "g.pred.tag": "Predict a child's adult height",
-  "g.pred.lead": "Enter both parents' heights to get a <strong>target height<\/strong> for a child. It uses the mid-parental method that doctors use as a first check.",
+  "g.pred.lead": "Enter both parents' heights to get a <strong>target height</strong> for a child. It uses the mid-parental method that doctors use as a first check.",
   "g.pred.h": "Parents and child",
   "g.pred.sex.aria": "Child's sex",
   "g.pred.boy": "Boy",
@@ -2046,26 +2086,26 @@
   "g.pred.range": "{lo} to {hi} cm ({lof} to {hif})",
   "g.pred.rangeNote": "About 95% of children end up inside this range.",
   "g.pred.rank": "At the target, an adult would be {sentence}.",
-  "g.pred.note": "<strong>This is an estimate, not a promise.<\/strong> Nutrition, health and the timing of puberty all matter, and siblings of the same parents can differ by a lot. Doctors use the target range to spot growth problems, so if a child is far from it, or growing very slowly, ask a doctor.",
+  "g.pred.note": "<strong>This is an estimate, not a promise.</strong> Nutrition, health and the timing of puberty all matter, and siblings of the same parents can differ by a lot. Doctors use the target range to spot growth problems, so if a child is far from it, or growing very slowly, ask a doctor.",
   "g.pred.cite": "Method: boys (father + mother + 13) / 2, girls (father + mother − 13) / 2, with ±8.5 cm. Mid-parent height idea: {a1}. The 13 cm adjustment and 8.5 cm range as used in the {a2}. The ranking line uses the country picked in “Compare with” at the top.",
   "g.grown.tag": "Already grown",
-  "g.grown.lead": "Your bones will not get longer. What is realistic: <strong>show all of the height you have<\/strong>, and keep it as you age.",
+  "g.grown.lead": "Your bones will not get longer. What is realistic: <strong>show all of the height you have</strong>, and keep it as you age.",
   "g.post.h": "Posture and strength",
-  "g.post.1": "<b>Thoracic extension:<\/b> gentle upper-back extensions, wall angels.",
-  "g.post.2": "<b>Core strength:<\/b> planks, dead bugs.",
-  "g.post.3": "<b>Hip flexor stretching<\/b> if you sit a lot.",
-  "g.post.4": "<b>Chin tucks<\/b> to bring your head back over your shoulders.",
-  "g.post.5": "<b>Strength training<\/b> for your back, core and legs.",
+  "g.post.1": "<b>Thoracic extension:</b> gentle upper-back extensions, wall angels.",
+  "g.post.2": "<b>Core strength:</b> planks, dead bugs.",
+  "g.post.3": "<b>Hip flexor stretching</b> if you sit a lot.",
+  "g.post.4": "<b>Chin tucks</b> to bring your head back over your shoulders.",
+  "g.post.5": "<b>Strength training</b> for your back, core and legs.",
   "g.post.p": "Slouching hides some of your height, and standing tall can show a bit of it back. How much differs from person to person. We found no solid study giving a typical number, so ignore promises like “+5 cm in 30 days”.",
   "g.post.cite": "Muscle-strengthening exercise supports strength, posture and balance per the {a1} guide. The specific exercises above are common practice, not a tested height program.",
   "g.morn.h": "Morning vs evening",
-  "g.morn.1": "<b>You are about 1% taller in the morning.<\/b> Spinal discs compress during the day and recover overnight.",
-  "g.morn.2": "<b>Measure yourself at the same time<\/b> each day, ideally soon after waking.",
+  "g.morn.1": "<b>You are about 1% taller in the morning.</b> Spinal discs compress during the day and recover overnight.",
+  "g.morn.2": "<b>Measure yourself at the same time</b> each day, ideally soon after waking.",
   "g.morn.n1": "In 8 young adults, height varied by an average of 19.3 mm (1.1%) over the day. 54% of the daytime loss happened in the first hour after getting up, and about 70% came back in the first half of the night.",
   "g.bones.h": "Protect your bones as you age",
-  "g.bones.1": "<b>Calcium and vitamin D.<\/b> The osteoporosis guide advises 1,000 to 1,200 mg of calcium a day (from food first) and 800 to 1,000 IU of vitamin D for adults 50 and over. Ask your doctor what suits you.",
-  "g.bones.2": "<b>Weight-bearing and muscle-strengthening exercise<\/b> such as walking, stairs and lifting, to help maintain bone strength and reduce falls.",
-  "g.bones.3": "<b>Watch for big height loss.<\/b> In one study of 323 postmenopausal women, losing more than 6 cm from their tallest height was a flag for spinal fractures. Tell a doctor if this happens.",
+  "g.bones.1": "<b>Calcium and vitamin D.</b> The osteoporosis guide advises 1,000 to 1,200 mg of calcium a day (from food first) and 800 to 1,000 IU of vitamin D for adults 50 and over. Ask your doctor what suits you.",
+  "g.bones.2": "<b>Weight-bearing and muscle-strengthening exercise</b> such as walking, stairs and lifting, to help maintain bone strength and reduce falls.",
+  "g.bones.3": "<b>Watch for big height loss.</b> In one study of 323 postmenopausal women, losing more than 6 cm from their tallest height was a flag for spinal fractures. Tell a doctor if this happens.",
   "g.myth.tag": "Myth busted",
   "g.myth.stamp": "Busted",
   "g.myth1.q": "“Height pills make adults taller.”",
@@ -2076,7 +2116,7 @@
   "g.myth3.p": "A review of 22 studies found no effect on height. Supervised training with good technique is considered safe for kids and teens.",
   "g.myth4.q": "“A special grow-taller exercise works.”",
   "g.myth4.p": "Research on sport training found no clear effect on stature. Exercise is great for health and posture, but no routine lengthens your bones.",
-  "g.myth.note": "<strong>General information, not medical advice.<\/strong> If you are worried about a child's growth, or you are losing height as an adult, see a doctor.",
+  "g.myth.note": "<strong>General information, not medical advice.</strong> If you are worried about a child's growth, or you are losing height as an adult, see a doctor.",
   "rf.title": "Research file",
   "rf.src.h": "Source base",
   "rf.src.1": "Country averages are mean height at age 19 in 2019 from NCD-RisC (Lancet, 2020), with country populations from the World Bank (2023).",
@@ -2089,7 +2129,7 @@
   "rf.math.2": "Rarity is the upper or lower tail of that curve.",
   "rf.math.3": "The population count uses a rough +/-1cm height band.",
   "rf.math.4": "This is a fun estimate, not an official individual rank.",
-  "rf.guide": "<strong>Reading guide:<\/strong> the score is a model-based estimate from published survey averages, not a direct lookup in raw survey microdata. Adult height is shaped mostly by genetics, with childhood nutrition, health and living conditions also influencing population-level differences.",
+  "rf.guide": "<strong>Reading guide:</strong> the score is a model-based estimate from published survey averages, not a direct lookup in raw survey microdata. Adult height is shaped mostly by genetics, with childhood nutrition, health and living conditions also influencing population-level differences.",
   "rf.srcsub": "Growth and nutrition sources",
   "foot.ai": "Translated with AI. Some wording may be imperfect.",
   "foot.nav.aria": "Page sections",
@@ -2135,7 +2175,11 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "Playlist",
+  "music.title": "My playlist",
+  "music.close": "Close playlist",
+  "music.note": "Full songs for Apple Music subscribers; everyone else hears 30-second previews."
 }
 </script>
 
@@ -3506,6 +3550,56 @@ window.__i18n = { t, EN, setLanguage, getLang: () => lang };
 <!-- Vercel Web Analytics -->
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<!-- Apple Music playlist. The playlist updates itself when songs are added in Apple Music. -->
+<button class="music-fab" id="musicFab" type="button" aria-expanded="false" aria-controls="musicPanel">
+  <span class="note" aria-hidden="true">♫</span> <span data-i18n="music.open">Playlist</span>
+</button>
+<section class="music-panel closed" id="musicPanel" aria-labelledby="musicTitle">
+  <div class="music-head">
+    <h2 id="musicTitle" data-i18n="music.title">My playlist</h2>
+    <button class="music-close" id="musicClose" type="button" aria-label="Close playlist" data-i18n-attr="aria-label:music.close">✕</button>
+  </div>
+  <div id="musicSlot"></div>
+  <p class="music-note" data-i18n="music.note">Full songs for Apple Music subscribers; everyone else hears 30-second previews.</p>
+</section>
+<script>
+(() => {
+  const SRC = 'https://embed.music.apple.com/in/playlist/w-chat/pl.u-76oNkrMFvyEbmYq';
+  const fab = document.getElementById('musicFab');
+  const panel = document.getElementById('musicPanel');
+  const closeBtn = document.getElementById('musicClose');
+  const slot = document.getElementById('musicSlot');
+  let loaded = false;
+  function open() {
+    if (!loaded) {
+      const f = document.createElement('iframe');
+      f.className = 'music-frame';
+      f.src = SRC;
+      f.title = document.getElementById('musicTitle').textContent;
+      f.allow = 'autoplay *; encrypted-media *;';
+      f.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
+      f.loading = 'eager';
+      slot.appendChild(f);
+      loaded = true;
+      fab.classList.add('playing');
+    }
+    // the site's own sound would clash with the playlist, so switch it off
+    const st = document.getElementById('soundToggle');
+    if (st && st.getAttribute('aria-pressed') === 'true') st.click();
+    panel.classList.remove('closed');
+    fab.setAttribute('aria-expanded', 'true');
+    closeBtn.focus();
+  }
+  function close() {
+    panel.classList.add('closed');
+    fab.setAttribute('aria-expanded', 'false');
+    fab.focus();
+  }
+  fab.addEventListener('click', () => (panel.classList.contains('closed') ? open() : close()));
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.classList.contains('closed')) close(); });
+})();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 

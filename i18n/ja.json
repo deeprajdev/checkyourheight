@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "プレイリスト",
+  "music.title": "マイプレイリスト",
+  "music.close": "プレイリストを閉じる",
+  "music.note": "Apple Music 登録者はフル再生、それ以外の方は30秒の試聴になります。"
 }

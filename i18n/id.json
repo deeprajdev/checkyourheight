@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "Playlist",
+  "music.title": "Playlist saya",
+  "music.close": "Tutup playlist",
+  "music.note": "Lagu penuh untuk pelanggan Apple Music; yang lain mendengar cuplikan 30 detik."
 }

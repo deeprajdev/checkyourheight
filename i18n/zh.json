@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "歌单",
+  "music.title": "我的歌单",
+  "music.close": "关闭歌单",
+  "music.note": "Apple Music 订阅用户可听完整歌曲，其他人可试听 30 秒。"
 }

@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "Çalma listesi",
+  "music.title": "Çalma listem",
+  "music.close": "Çalma listesini kapat",
+  "music.note": "Apple Music aboneleri şarkıların tamamını dinler; diğerleri 30 saniyelik önizleme duyar."
 }

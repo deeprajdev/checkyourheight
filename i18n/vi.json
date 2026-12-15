@@ -322,5 +322,9 @@
   "state.tr": "Tripura",
   "state.up": "Uttar Pradesh",
   "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal"
+  "state.wb": "West Bengal",
+  "music.open": "Danh sách phát",
+  "music.title": "Danh sách phát của tôi",
+  "music.close": "Đóng danh sách phát",
+  "music.note": "Người đăng ký Apple Music nghe trọn bài; những người khác nghe bản xem trước 30 giây."
 }
