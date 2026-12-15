@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/og.js": { "includeFiles": "hb.wasm" }
+  },
   "rewrites": [
     { "source": "/r/:code", "destination": "/api/share?code=:code" },
     { "source": "/d/:a/:b", "destination": "/api/share?code=:a&vs=:b" }

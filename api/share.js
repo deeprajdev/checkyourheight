@@ -1,7 +1,6 @@
 // GET /r/<code> (rewritten to /api/share?code=<code>): serves index.html with personal og/twitter tags.
 import { parseCode, computeResult, duelVerdict } from '../lib/height.js';
 
-export const config = { runtime: 'edge' };
 
 const esc = (v) =>
   String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -12,7 +11,7 @@ function setMeta(html, attr, name, value) {
   return html.replace(re, (_, a, b) => a + esc(value) + b);
 }
 
-export default async function handler(request) {
+export async function GET(request) {
   const url = new URL(request.url);
   const code = (url.searchParams.get('code') || '').toLowerCase();
   const parsed = parseCode(code);

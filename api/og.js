@@ -4,7 +4,6 @@
 import { ImageResponse } from '@vercel/og';
 import { parseCode, computeResult, duelVerdict, fmtCm, oneInShort } from '../lib/height.js';
 
-export const config = { runtime: 'edge' };
 
 const INK = '#0a0a0a';
 const PAPER = '#fbfbf8';
@@ -342,7 +341,7 @@ function buildDuelCard(a, b, post) {
     frame);
 }
 
-export default async function handler(request) {
+export async function GET(request) {
   const url = new URL(request.url);
   const post = url.searchParams.get('size') === 'post';
   const parsed = parseCode(url.searchParams.get('c'));
