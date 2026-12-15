@@ -285,8 +285,6 @@
   "gender.aria": "Jinsia",
   "r.region.aria": "Matokeo yako",
   "duel.cta": "Weka urefu wako hapa chini, kisha bonyeza «Onyesha nafasi yangu».",
-  "music.open": "Orodha ya nyimbo",
-  "music.title": "Orodha yangu ya nyimbo",
-  "music.close": "Funga orodha ya nyimbo",
-  "music.note": "Wanaojisajili Apple Music husikia nyimbo kamili; wengine husikia vionjo vya sekunde 30."
+  "sound.on": "Sauti: imewashwa",
+  "sound.off": "Sauti: imezimwa"
 }

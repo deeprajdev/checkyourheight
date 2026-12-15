@@ -113,45 +113,19 @@
     padding: 28px 20px 72px;
   }
 
-  /* ---- music: floating button + Apple Music playlist panel (iframe loads on first open) ---- */
-  .music-fab {
-    position: fixed; inset-inline-end: 22px; bottom: 22px; z-index: 30;
-    display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 16px;
-    border: 3px solid var(--ink); background: var(--accent); color: var(--accent-ink);
-    font-family: var(--display); font-weight: 800; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
-    box-shadow: 4px 4px 0 var(--ink); cursor: pointer; transform: rotate(-2deg);
-    transition: transform 140ms var(--ease-press), box-shadow 140ms var(--ease-press);
+  /* ---- calm sound: small plain on/off button, sound made in the browser (Web Audio, no file) ---- */
+  .sound-btn {
+    position: fixed; inset-inline-end: 18px; bottom: 18px; z-index: 30;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 14px;
+    border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    cursor: pointer; transition: background-color 160ms, color 160ms;
   }
-  .music-fab:hover { transform: rotate(-2deg) translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
-  .music-fab:active { transform: rotate(-2deg) translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-  .music-fab:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
-  .music-fab .note { font-size: 18px; line-height: 1; }
-  .music-fab.playing .note { animation: musicBob 900ms ease-in-out infinite alternate; }
-  @keyframes musicBob { to { transform: translateY(-3px) rotate(8deg); } }
-  .music-panel {
-    position: fixed; inset-inline-end: 22px; bottom: 86px; z-index: 31;
-    width: min(400px, calc(100vw - 28px)); max-height: calc(100vh - 120px); overflow: auto;
-    background: var(--paper); border: 4px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
-    transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out), visibility 0s linear 0s;
-  }
-  /* closed = invisible but still alive, so the music keeps playing */
-  .music-panel.closed { visibility: hidden; opacity: 0; transform: translateY(16px); pointer-events: none;
-    transition: transform 160ms ease-in, opacity 160ms ease-in, visibility 0s linear 160ms; }
-  .music-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--ink); color: var(--paper); padding: 8px 8px 8px 14px; }
-  .music-head h2 { margin: 0; font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .music-close { min-width: 44px; min-height: 44px; border: 3px solid var(--paper); background: var(--ink); color: var(--paper); font-size: 20px; font-weight: 900; cursor: pointer; }
-  .music-close:focus-visible { outline: 4px solid var(--accent); outline-offset: 2px; }
-  .music-frame { display: block; width: 100%; height: 450px; border: 0; background: transparent; }
-  .music-note { margin: 0; padding: 10px 14px 12px; font-size: 13px; font-weight: 600; color: var(--muted); border-top: 3px solid var(--ink); }
-  @media (max-width: 560px) {
-    .music-fab { inset-inline-end: 14px; bottom: 14px; }
-    .music-panel { inset-inline-end: 14px; bottom: 74px; }
-    .music-frame { height: 380px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .music-fab, .music-panel, .music-panel.closed { transition: none; }
-    .music-fab.playing .note { animation: none; }
-  }
+  .sound-btn:hover { background: var(--soft); }
+  .sound-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .sound-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .sound-btn .note { font-size: 15px; line-height: 1; }
+  @media (max-width: 560px) { .sound-btn { inset-inline-end: 12px; bottom: 12px; padding: 6px 12px; } }
 
   /* ---- top bar ---- */
   .topbar {
@@ -2132,10 +2106,8 @@
   "gender.aria": "Gender",
   "r.region.aria": "Your result",
   "duel.cta": "Set your height below, then hit Reveal.",
-  "music.open": "Playlist",
-  "music.title": "My playlist",
-  "music.close": "Close playlist",
-  "music.note": "Full songs for Apple Music subscribers; everyone else hears 30-second previews."
+  "sound.on": "Sound on",
+  "sound.off": "Sound off"
 }
 </script>
 
@@ -2991,9 +2963,12 @@ function loadSharedResult() {
     showDuelBanner(duelFriend);
     return true;
   }
-  applySpec(spec);
-  reveal();
-  return true;
+  // A plain shared result link (/r/<code>): the link preview shows the sharer's card,
+  // but the visitor gets a fresh checker, never the sharer's height.
+  const fresh = new URL('/', location.origin);
+  if (params.get('lang')) fresh.searchParams.set('lang', params.get('lang'));
+  history.replaceState(null, '', fresh.pathname + fresh.search);
+  return false;
 }
 
 // ---- predict a child's adult height ----
@@ -3457,51 +3432,84 @@ window.__i18n = { t, EN, setLanguage, getLang: () => lang };
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
-<!-- Apple Music playlist. The playlist updates itself when songs are added in Apple Music. -->
-<button class="music-fab" id="musicFab" type="button" aria-expanded="false" aria-controls="musicPanel">
-  <span class="note" aria-hidden="true">♫</span> <span data-i18n="music.open">Playlist</span>
+<!-- Calm background sound: a soft pad made live with Web Audio (no audio file), off until tapped. -->
+<button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">
+  <span class="note" aria-hidden="true">♪</span>
+  <span data-i18n="sound.off" class="s-off">Sound off</span><span data-i18n="sound.on" class="s-on" hidden>Sound on</span>
 </button>
-<section class="music-panel closed" id="musicPanel" aria-labelledby="musicTitle">
-  <div class="music-head">
-    <h2 id="musicTitle" data-i18n="music.title">My playlist</h2>
-    <button class="music-close" id="musicClose" type="button" aria-label="Close playlist" data-i18n-attr="aria-label:music.close">✕</button>
-  </div>
-  <div id="musicSlot"></div>
-  <p class="music-note" data-i18n="music.note">Full songs for Apple Music subscribers; everyone else hears 30-second previews.</p>
-</section>
 <script>
 (() => {
-  const SRC = 'https://embed.music.apple.com/in/playlist/w-chat/pl.u-76oNkrMFvyEbmYq';
-  const fab = document.getElementById('musicFab');
-  const panel = document.getElementById('musicPanel');
-  const closeBtn = document.getElementById('musicClose');
-  const slot = document.getElementById('musicSlot');
-  let loaded = false;
-  function open() {
-    if (!loaded) {
-      const f = document.createElement('iframe');
-      f.className = 'music-frame';
-      f.src = SRC;
-      f.title = document.getElementById('musicTitle').textContent;
-      f.allow = 'autoplay *; encrypted-media *;';
-      f.setAttribute('sandbox', 'allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation');
-      f.loading = 'eager';
-      slot.appendChild(f);
-      loaded = true;
-      fab.classList.add('playing');
+  const btn = document.getElementById('soundBtn');
+  const offT = btn.querySelector('.s-off'), onT = btn.querySelector('.s-on');
+  // four slow, open chords (A maj7, F maj7, D add9, E sus4), each held ~9 s with long crossfades
+  const CHORDS = [
+    [110.00, 220.00, 277.18, 329.63, 415.30],
+    [87.31, 174.61, 220.00, 261.63, 329.63],
+    [73.42, 146.83, 220.00, 293.66, 329.63],
+    [82.41, 164.81, 220.00, 246.94, 329.63],
+  ];
+  const STEP = 9, HOLD = 12; // seconds between chords, and how long each rings
+  let ctx = null, master = null, timer = 0, idx = 0, on = false;
+
+  function voice(freq, t0, level) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(level, t0 + 3.5);
+    g.gain.setValueAtTime(level, t0 + HOLD - 4);
+    g.gain.linearRampToValueAtTime(0, t0 + HOLD);
+    g.connect(master);
+    [0, 4].forEach((cents, k) => { // two slightly detuned oscillators make it soft and wide
+      const o = ctx.createOscillator();
+      o.type = k ? 'triangle' : 'sine';
+      o.frequency.value = freq;
+      o.detune.value = cents;
+      o.connect(g);
+      o.start(t0);
+      o.stop(t0 + HOLD + 0.1);
+    });
+  }
+  function chord() {
+    const t0 = ctx.currentTime + 0.05;
+    CHORDS[idx++ % CHORDS.length].forEach((f, k) => voice(f, t0, k === 0 ? 0.16 : 0.09));
+  }
+  function start() {
+    if (!ctx) {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass'; lp.frequency.value = 1100; lp.Q.value = 0.3;
+      master = ctx.createGain(); master.gain.value = 0;
+      master.connect(lp); lp.connect(ctx.destination);
     }
-    panel.classList.remove('closed');
-    fab.setAttribute('aria-expanded', 'true');
-    closeBtn.focus();
+    ctx.resume();
+    const t = ctx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(0.22, t + 2.5);
+    chord();
+    timer = setInterval(chord, STEP * 1000);
   }
-  function close() {
-    panel.classList.add('closed');
-    fab.setAttribute('aria-expanded', 'false');
-    fab.focus();
+  function stop() {
+    clearInterval(timer);
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    master.gain.cancelScheduledValues(t);
+    master.gain.setValueAtTime(master.gain.value, t);
+    master.gain.linearRampToValueAtTime(0, t + 0.8);
+    setTimeout(() => { if (!on) ctx.suspend(); }, 900);
   }
-  fab.addEventListener('click', () => (panel.classList.contains('closed') ? open() : close()));
-  closeBtn.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.classList.contains('closed')) close(); });
+  function setOn(v) {
+    on = v;
+    btn.setAttribute('aria-pressed', String(v));
+    offT.hidden = v; onT.hidden = !v;
+    v ? start() : stop();
+  }
+  btn.addEventListener('click', () => setOn(!on));
+  // pause while the tab is hidden, pick up again when it comes back
+  document.addEventListener('visibilitychange', () => {
+    if (!on || !ctx) return;
+    if (document.hidden) { clearInterval(timer); ctx.suspend(); }
+    else { ctx.resume(); chord(); timer = setInterval(chord, STEP * 1000); }
+  });
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>

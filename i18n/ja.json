@@ -285,8 +285,6 @@
   "gender.aria": "性別",
   "r.region.aria": "あなたの結果",
   "duel.cta": "下で身長を設定し、「自分の順位を見る」を押してください。",
-  "music.open": "プレイリスト",
-  "music.title": "マイプレイリスト",
-  "music.close": "プレイリストを閉じる",
-  "music.note": "Apple Music 登録者はフル再生、それ以外の方は30秒の試聴になります。"
+  "sound.on": "サウンド オン",
+  "sound.off": "サウンド オフ"
 }

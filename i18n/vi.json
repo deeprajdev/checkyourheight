@@ -285,8 +285,6 @@
   "gender.aria": "Giới tính",
   "r.region.aria": "Kết quả của bạn",
   "duel.cta": "Đặt chiều cao của bạn bên dưới, rồi bấm \"Xem thứ hạng của tôi\".",
-  "music.open": "Danh sách phát",
-  "music.title": "Danh sách phát của tôi",
-  "music.close": "Đóng danh sách phát",
-  "music.note": "Người đăng ký Apple Music nghe trọn bài; những người khác nghe bản xem trước 30 giây."
+  "sound.on": "Âm thanh: bật",
+  "sound.off": "Âm thanh: tắt"
 }

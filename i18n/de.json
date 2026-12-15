@@ -285,8 +285,6 @@
   "gender.aria": "Geschlecht",
   "r.region.aria": "Dein Ergebnis",
   "duel.cta": "Stell unten deine Größe ein und tippe dann auf „Meinen Rang zeigen“.",
-  "music.open": "Playlist",
-  "music.title": "Meine Playlist",
-  "music.close": "Playlist schließen",
-  "music.note": "Ganze Songs für Apple-Music-Abonnenten; alle anderen hören 30-Sekunden-Vorschauen."
+  "sound.on": "Ton an",
+  "sound.off": "Ton aus"
 }

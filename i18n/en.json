@@ -285,8 +285,6 @@
   "gender.aria": "Gender",
   "r.region.aria": "Your result",
   "duel.cta": "Set your height below, then hit Reveal.",
-  "music.open": "Playlist",
-  "music.title": "My playlist",
-  "music.close": "Close playlist",
-  "music.note": "Full songs for Apple Music subscribers; everyone else hears 30-second previews."
+  "sound.on": "Sound on",
+  "sound.off": "Sound off"
 }

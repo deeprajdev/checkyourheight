@@ -285,8 +285,6 @@
   "gender.aria": "Gênero",
   "r.region.aria": "Seu resultado",
   "duel.cta": "Defina sua altura abaixo e toque em «Ver minha posição».",
-  "music.open": "Playlist",
-  "music.title": "Minha playlist",
-  "music.close": "Fechar playlist",
-  "music.note": "Músicas completas para assinantes do Apple Music; os demais ouvem prévias de 30 segundos."
+  "sound.on": "Som: ligado",
+  "sound.off": "Som: desligado"
 }

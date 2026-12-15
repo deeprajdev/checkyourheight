@@ -285,8 +285,6 @@
   "gender.aria": "性别",
   "r.region.aria": "你的结果",
   "duel.cta": "在下方设置你的身高，然后点击“揭晓我的排名”。",
-  "music.open": "歌单",
-  "music.title": "我的歌单",
-  "music.close": "关闭歌单",
-  "music.note": "Apple Music 订阅用户可听完整歌曲，其他人可试听 30 秒。"
+  "sound.on": "声音：开",
+  "sound.off": "声音：关"
 }

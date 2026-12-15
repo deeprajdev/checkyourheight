@@ -285,8 +285,6 @@
   "gender.aria": "Jenis kelamin",
   "r.region.aria": "Hasilmu",
   "duel.cta": "Atur tinggi badanmu di bawah, lalu tekan «Tampilkan peringkatku».",
-  "music.open": "Playlist",
-  "music.title": "Playlist saya",
-  "music.close": "Tutup playlist",
-  "music.note": "Lagu penuh untuk pelanggan Apple Music; yang lain mendengar cuplikan 30 detik."
+  "sound.on": "Suara nyala",
+  "sound.off": "Suara mati"
 }
