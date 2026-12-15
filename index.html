@@ -1490,7 +1490,6 @@
       <div class="share-grid" id="shareGrid">
         <button class="share-btn primary" onclick="postToX()" data-i18n="btn.postX">Post to X</button>
         <button class="share-btn" id="shareCardBtn" onclick="shareImage()" data-i18n="share.card">Share card</button>
-        <button class="share-btn" onclick="shareLink()" data-i18n="btn.copy">Copy link</button>
         <button class="share-btn" onclick="saveImage()" data-i18n="share.save">Save stats card</button>
         <button class="share-btn accent" id="challengeBtn" onclick="challengeFriend()" data-i18n="share.challenge">Challenge a friend</button>
       </div>
@@ -2790,16 +2789,6 @@ function buildShareUrl() {
   return withLang(publicOrigin + '/r/' + shareCode());
 }
 
-function shareLink() {
-  if (!lastResult) { setShareStatus(t('share.revealFirst'), 'err'); return; }
-  const url = buildShareUrl();
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(url).then(() => setShareStatus(t('share.copied'), 'ok'), () => setShareStatus(url));
-  } else {
-    setShareStatus(url);
-  }
-}
-
 function postToX() {
   if (!lastResult) {
     setShareStatus(t('share.revealFirst'), 'err');
@@ -3423,7 +3412,7 @@ loadScriptFont(lang);
 localizeAll();
 
 // called from inline onclick= attributes
-Object.assign(window, { reveal, postToX, saveImage, shareImage, shareLink, challengeFriend, duelPostToX, duelCopyLink, predictChild, renderDuel });
+Object.assign(window, { reveal, postToX, saveImage, shareImage, challengeFriend, duelPostToX, duelCopyLink, predictChild, renderDuel });
 // test hook
 window.__i18n = { t, EN, setLanguage, getLang: () => lang };
 </script>
