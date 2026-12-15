@@ -199,27 +199,11 @@
   main:focus { outline: none; }
 
   /* ---- shared sticker button feel ---- */
-  .sound-toggle, .go, .share-btn, .unit-toggle button, .seg button {
+  .go, .share-btn, .unit-toggle button, .seg button {
     font-family: var(--body);
     cursor: pointer;
     border-radius: 0;
   }
-  .sound-toggle {
-    border: 3px solid var(--ink);
-    background: var(--surface);
-    color: var(--ink);
-    padding: 8px 14px;
-    min-height: 44px;
-    font-size: 13px;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    box-shadow: 4px 4px 0 var(--ink);
-    transition: transform 140ms var(--ease-press), box-shadow 140ms var(--ease-press), background-color 140ms, color 140ms;
-  }
-  .sound-toggle:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-  .sound-toggle:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-  .sound-toggle.active { background: var(--ink); color: var(--paper); }
 
   /* ---- hero: manga cover ---- */
   .stage { display: grid; gap: var(--gutter); align-items: start; }
@@ -1320,6 +1304,29 @@
     .burst { width: 220px; margin: 0 auto 10px; }
   }
 
+  /* ---- desktop first screen: logo bar + both boxes + Reveal fit in one screen ----
+     sizes follow the screen height (vh), so short laptops get a slightly smaller headline */
+  @media (min-width: 960px) {
+    .wrap { padding-top: clamp(14px, 2.4vh, 28px); }
+    .topbar { margin-bottom: clamp(8px, 1.6vh, 20px); }
+    .stage { align-items: stretch; }
+    .cover {
+      margin-top: 18px;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(56px, 7.5vh, 70px) 32px clamp(20px, 3vh, 32px);
+    }
+    h1 { font-size: clamp(52px, min(6.6vw, 10.4vh), 96px); margin-bottom: clamp(12px, 2vh, 18px); }
+    .lede { margin-bottom: 0; font-size: clamp(15px, 2vh, 17px); }
+    .input-card { position: relative; top: auto; padding: clamp(30px, 4.2vh, 38px) 28px clamp(18px, 2.6vh, 28px); }
+    .seg { margin-bottom: clamp(12px, 2.2vh, 24px); }
+    .seg button { min-height: 44px; padding: 6px 0; }
+    .slider-readout { font-size: clamp(44px, 6.4vh, 56px); margin-bottom: clamp(6px, 1.2vh, 14px); }
+    .slider-block { margin-bottom: clamp(12px, 2.2vh, 26px); }
+    .slider-block .how-to { margin-top: clamp(10px, 1.6vh, 18px); }
+    .go { margin-top: clamp(14px, 2.2vh, 24px); min-height: 54px; padding: 10px; }
+    #stateField { margin-top: clamp(8px, 1.4vh, 16px) !important; }
+  }
+
   @media (max-width: 380px) {
     .wrap { padding: 20px 16px 56px; }
     .brand { font-size: 13px; padding: 8px 10px; }
@@ -1357,9 +1364,6 @@
         <svg class="globe" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 12h18M4.6 7.2h14.8M4.6 16.8h14.8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         <select id="langSelect" aria-label="Language" data-i18n-attr="aria-label:lang.label"></select>
       </label>
-      <button class="sound-toggle" id="soundToggle" aria-pressed="false" aria-label="Sound" data-i18n-attr="aria-label:sound.label">
-        <span id="soundIcon" aria-hidden="true">♫</span> <span id="soundText">sound off</span>
-      </button>
     </div>
   </header>
 
@@ -1846,7 +1850,6 @@
   </div>
 </footer>
 
-<audio id="music" src="/materials/comp.mp3" loop preload="none"></audio>
  
 <canvas id="cardCanvas" width="1000" height="1250" style="display:none;"></canvas>
  
@@ -1855,8 +1858,6 @@
   "meta.title": "How rare is your height?",
   "meta.desc": "See how rare your height is in your country or the world, and find your height twin.",
   "lang.label": "Language",
-  "sound.off": "sound off",
-  "sound.on": "sound on",
   "duel.tag": "Duel challenge",
   "cover.tag": "Worldwide <b>/</b> 200 countries",
   "h1.1": "How rare",
@@ -2143,7 +2144,6 @@
   "share.making": "Making your card…",
   "map.retry": "Try again",
   "gender.aria": "Gender",
-  "sound.label": "Sound",
   "r.region.aria": "Your result",
   "duel.cta": "Set your height below, then hit Reveal.",
   "state.ap": "Andhra Pradesh",
@@ -2577,37 +2577,6 @@ let lastTick = 0;
 setHeightUnit(heightUnit, false);
 if (!loadSharedResult()) initRegion();
  
-const soundToggle = document.getElementById('soundToggle');
-const soundText = document.getElementById('soundText');
-const soundIcon = document.getElementById('soundIcon');
-const music = document.getElementById('music');
-
-soundToggle.addEventListener('click', async () => {
-  if (!music.paused) {
-    music.pause();
-    music.currentTime = 0;
-    soundToggle.classList.remove('active');
-    soundToggle.setAttribute('aria-pressed', 'false');
-    soundText.textContent = t('sound.off');
-    soundIcon.textContent = '♫';
-  } else {
-    try {
-      if (music.readyState >= 2) {
-        await music.play();
-      } else {
-        music.load();
-        await music.play();
-      }
-      soundToggle.classList.add('active');
-      soundToggle.setAttribute('aria-pressed', 'true');
-      soundText.textContent = t('sound.on');
-      soundIcon.textContent = '♪';
-    } catch (e) {
-      soundText.textContent = t('sound.off');
-      soundIcon.textContent = '♫';
-    }
-  }
-});
 
 function formatPct(value) {
   if (value >= 99.95) return '>' + pctFmt(99.9, 1);
@@ -3500,7 +3469,6 @@ function localizeAll() {
   const md = document.querySelector('meta[name="description"]');
   if (md) md.setAttribute('content', t('meta.desc'));
   document.getElementById('i18nNote').hidden = lang === 'en';
-  soundText.textContent = t(music.paused ? 'sound.off' : 'sound.on');
   crowdMarkers.querySelectorAll('span').forEach((sp, i) => { sp.textContent = fmtInt([10, 100, 1000, 10000][i]); });
   buildRegionOptions();
   renderHeightReadout();
@@ -3584,9 +3552,6 @@ window.__i18n = { t, EN, setLanguage, getLang: () => lang };
       loaded = true;
       fab.classList.add('playing');
     }
-    // the site's own sound would clash with the playlist, so switch it off
-    const st = document.getElementById('soundToggle');
-    if (st && st.getAttribute('aria-pressed') === 'true') st.click();
     panel.classList.remove('closed');
     fab.setAttribute('aria-expanded', 'true');
     closeBtn.focus();
