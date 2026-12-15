@@ -2270,7 +2270,7 @@ function sentenceText(r) {
 const rarityText = r => t(r.tail === 'top' ? 'rarity.top' : 'rarity.bottom', { n: shortNum(r.oneInX) });
 const ratioText = v => (v.winner === 'draw' ? '1×' : (v.ratio < 10 ? fmt1(v.ratio) : shortNum(v.ratio)) + '×');
 const genderUpper = g => t('gender.' + g).toLocaleUpperCase(lang);
-const withLang = url => url + (url.includes('?') ? '&' : '?') + 'lang=' + lang;
+const withLang = url => lang === 'en' ? url : url + (url.includes('?') ? '&' : '?') + 'lang=' + lang;
 
 function applyStatic() {
   document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
@@ -2885,9 +2885,8 @@ function postToX() {
 
   const pageUrl = buildShareUrl();
   const xUrl = new URL('https://x.com/intent/tweet');
-  xUrl.searchParams.set('text', text);
-  xUrl.searchParams.set('url', pageUrl);
-  xUrl.searchParams.set('hashtags', 'HeightTwin,HowRareIsYourHeight');
+  // link and hashtags on their own lines, so the post reads cleanly
+  xUrl.searchParams.set('text', text + '\n\n' + pageUrl + '\n\n#HeightTwin  #HowRareIsYourHeight');
 
   window.open(xUrl.toString(), '_blank', 'noopener,noreferrer');
   setShareStatus(t('share.postingX'));
@@ -2964,9 +2963,8 @@ function duelPostToX() {
   const v = duelVerdict(duelFriend, lastResult);
   const xUrl = new URL('https://x.com/intent/tweet');
   xUrl.searchParams.set('text', t(v.winner === 'draw' ? 'duel.x.draw' : v.winner === 'b' ? 'duel.x.win' : 'duel.x.lose',
-    { a: Math.round(duelFriend.height), b: Math.round(lastResult.height), ratio: ratioText(v) }));
-  xUrl.searchParams.set('url', duelUrl());
-  xUrl.searchParams.set('hashtags', 'HeightTwin,HeightDuel');
+    { a: Math.round(duelFriend.height), b: Math.round(lastResult.height), ratio: ratioText(v) }) +
+    '\n\n' + duelUrl() + '\n\n#HeightTwin  #HeightDuel');
   window.open(xUrl.toString(), '_blank', 'noopener,noreferrer');
   setStatus(document.getElementById('duelConfirm'), t('share.postingX'));
 }
