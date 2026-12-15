@@ -1,7 +1,12 @@
 // Manga-style share card. GET /api/og?c=168m-wb[&size=post]
 // Landscape 1200x630 by default (link previews), size=post gives 1080x1350 (download/share).
 // No JSX: elements are plain { type, props } objects, which Satori accepts.
-import { ImageResponse } from '@vercel/og';
+// @vercel/og 1.0.3's Node build calls require() and reads hb.wasm from __dirname, which plain ES modules lack.
+// Provide both before loading it; hb.wasm ships at the function root via vercel.json includeFiles.
+import { createRequire } from 'node:module';
+globalThis.require ??= createRequire(import.meta.url);
+globalThis.__dirname ??= process.cwd();
+const { ImageResponse } = await import('@vercel/og');
 import { parseCode, computeResult, duelVerdict, fmtCm, oneInShort } from '../lib/height.js';
 
 
