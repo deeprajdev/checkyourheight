@@ -1324,7 +1324,6 @@
     .slider-block { margin-bottom: clamp(12px, 2.2vh, 26px); }
     .slider-block .how-to { margin-top: clamp(10px, 1.6vh, 18px); }
     .go { margin-top: clamp(14px, 2.2vh, 24px); min-height: 54px; padding: 10px; }
-    #stateField { margin-top: clamp(8px, 1.4vh, 16px) !important; }
   }
 
   @media (max-width: 380px) {
@@ -1415,10 +1414,6 @@
       <div class="field">
         <label for="countrySelect" data-i18n="field.compare">Compare with</label>
         <select id="countrySelect"></select>
-      </div>
-      <div class="field" id="stateField" style="margin-top:16px" hidden>
-        <label for="stateSelect" data-i18n="field.state">State (optional)</label>
-        <select id="stateSelect"><option value="" data-i18n="state.national">National</option></select>
       </div>
 
       <button class="go" onclick="reveal()" data-i18n="go.reveal">Reveal my rank</button>
@@ -1785,9 +1780,7 @@
           <ul>
             <li data-i18n="rf.src.1">Country averages are mean height at age 19 in 2019 from NCD-RisC (Lancet, 2020), with country populations from the World Bank (2023).</li>
             <li data-i18n="rf.src.2">The World is a population-weighted mix of all 200 countries.</li>
-            <li data-i18n="rf.src.3">Indian state averages are predicted height at age 20 from NFHS-3 (2005-06), from Deaton (2008), shifted up by 1.8cm (men) and 3.3cm (women) to the 2019 national level, keeping the differences between states.</li>
-            <li data-i18n="rf.src.4">Telangana uses Andhra Pradesh's figure, as it was one state then.</li>
-            <li data-i18n="rf.src.5">The “born in 1896” line uses NCD-RisC (eLife, 2016) mean height at age 18 for the 1896 birth cohort, with today's spread. The world figure weights countries by today's populations, so treat it as approximate. Indian states use the India figure.</li>
+            <li data-i18n="rf.src.5">The “born in 1896” line uses NCD-RisC (eLife, 2016) mean height at age 18 for the 1896 birth cohort, with today's spread. The world figure weights countries by today's populations, so treat it as approximate.</li>
           </ul>
         </div>
         <div class="growth-tip-card">
@@ -1806,9 +1799,7 @@
           <li><a href="https://www.ncdrisc.org/data-downloads-height.html" target="_blank" rel="noopener noreferrer">NCD-RisC (2020): height by country</a></li>
           <li><a href="https://elifesciences.org/articles/13410" target="_blank" rel="noopener noreferrer">NCD-RisC (2016, eLife): height by birth cohort, for the &ldquo;born in 1896&rdquo; line</a></li>
           <li><a href="https://www.dhsprogram.com/publications/publication-FR375-DHS-Final-Reports.cfm" target="_blank" rel="noopener noreferrer">NFHS-5 / India DHS 2019-21 final report</a></li>
-          <li><a href="https://www.data.gov.in/resource/all-india-and-stateut-wise-factsheets-national-family-health-survey-nfhs-5-2019-2021" target="_blank" rel="noopener noreferrer">NFHS-5 state factsheet data</a></li>
           <li><a href="https://pubmed.ncbi.nlm.nih.gov/21560461/" target="_blank" rel="noopener noreferrer">Published study on Indian height variation</a></li>
-          <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2630164/" target="_blank" rel="noopener noreferrer">Deaton (2008): adult heights in India by state</a></li>
         </ul>
         <p class="src-sub" data-i18n="rf.srcsub">Growth and nutrition sources</p>
         <ul class="research-sources">
@@ -1845,7 +1836,7 @@
       <a href="#research" data-i18n="foot.sources">Research and sources</a>
     </nav>
     <p class="foot-note" data-i18n="foot.privacy">No sign-up. Your height stays in your browser; we use privacy-friendly Vercel Web Analytics.</p>
-    <p class="foot-note" data-i18n="foot.data">Data: NCD-RisC (Lancet, 2020) for country averages, World Bank (2023) for populations, NFHS-3 via Deaton (2008) for Indian states.</p>
+    <p class="foot-note" data-i18n="foot.data">Data: NCD-RisC (Lancet, 2020) for country averages and World Bank (2023) for populations.</p>
     <p class="i18n-note" id="i18nNote" hidden><span data-i18n="foot.ai">Translated with AI. Some wording may be imperfect.</span></p>
   </div>
 </footer>
@@ -1877,8 +1868,6 @@
   "howto.5": "Measure in the morning. You are about 1 to 2 cm taller after sleep than in the evening ({a1}).",
   "howto.6": "Measure twice and average the two numbers.",
   "field.compare": "Compare with",
-  "field.state": "State (optional)",
-  "state.national": "National",
   "region.world": "World",
   "region.countries": "Countries",
   "go.reveal": "Reveal my rank",
@@ -1913,7 +1902,6 @@
   "pop.within.world": "within ±1cm of you worldwide",
   "pop.within.in": "within ±1cm of you in {region}",
   "pop.note": "Rough order-of-magnitude, based on a ±1cm band and roughly 35% of the population per sex as adults.",
-  "pop.noteState": "Rough order-of-magnitude, based on a ±1cm band and roughly 35% of the population per sex as adults. Counted across all of India, not just {state}.",
   "count.crore": "{n} crore",
   "count.lakh": "{n} lakh",
   "crowd.title": "Platform crowd",
@@ -2122,9 +2110,7 @@
   "rf.src.h": "Source base",
   "rf.src.1": "Country averages are mean height at age 19 in 2019 from NCD-RisC (Lancet, 2020), with country populations from the World Bank (2023).",
   "rf.src.2": "The World is a population-weighted mix of all 200 countries.",
-  "rf.src.3": "Indian state averages are predicted height at age 20 from NFHS-3 (2005-06), from Deaton (2008), shifted up by 1.8cm (men) and 3.3cm (women) to the 2019 national level, keeping the differences between states.",
-  "rf.src.4": "Telangana uses Andhra Pradesh's figure, as it was one state then.",
-  "rf.src.5": "The “born in 1896” line uses NCD-RisC (eLife, 2016) mean height at age 18 for the 1896 birth cohort, with today's spread. The world figure weights countries by today's populations, so treat it as approximate. Indian states use the India figure.",
+  "rf.src.5": "The “born in 1896” line uses NCD-RisC (eLife, 2016) mean height at age 18 for the 1896 birth cohort, with today's spread. The world figure weights countries by today's populations, so treat it as approximate.",
   "rf.math.h": "Math model",
   "rf.math.1": "Percentile is estimated with a normal distribution curve around the country mean, using a spread of 7.0cm for men and 6.5cm for women everywhere.",
   "rf.math.2": "Rarity is the upper or lower tail of that curve.",
@@ -2139,43 +2125,13 @@
   "foot.grow": "Can you grow taller?",
   "foot.sources": "Research and sources",
   "foot.privacy": "No sign-up. Your height stays in your browser; we use privacy-friendly Vercel Web Analytics.",
-  "foot.data": "Data: NCD-RisC (Lancet, 2020) for country averages, World Bank (2023) for populations, NFHS-3 via Deaton (2008) for Indian states.",
+  "foot.data": "Data: NCD-RisC (Lancet, 2020) for country averages and World Bank (2023) for populations.",
   "skip": "Skip to main content",
   "share.making": "Making your card…",
   "map.retry": "Try again",
   "gender.aria": "Gender",
   "r.region.aria": "Your result",
   "duel.cta": "Set your height below, then hit Reveal.",
-  "state.ap": "Andhra Pradesh",
-  "state.ar": "Arunachal Pradesh",
-  "state.as": "Assam",
-  "state.br": "Bihar",
-  "state.cg": "Chhattisgarh",
-  "state.dl": "Delhi",
-  "state.ga": "Goa",
-  "state.gj": "Gujarat",
-  "state.hr": "Haryana",
-  "state.hp": "Himachal Pradesh",
-  "state.jk": "Jammu & Kashmir",
-  "state.jh": "Jharkhand",
-  "state.ka": "Karnataka",
-  "state.kl": "Kerala",
-  "state.mp": "Madhya Pradesh",
-  "state.mh": "Maharashtra",
-  "state.mn": "Manipur",
-  "state.ml": "Meghalaya",
-  "state.mz": "Mizoram",
-  "state.nl": "Nagaland",
-  "state.od": "Odisha",
-  "state.pb": "Punjab",
-  "state.rj": "Rajasthan",
-  "state.sk": "Sikkim",
-  "state.tn": "Tamil Nadu",
-  "state.ts": "Telangana",
-  "state.tr": "Tripura",
-  "state.up": "Uttar Pradesh",
-  "state.uk": "Uttarakhand",
-  "state.wb": "West Bengal",
   "music.open": "Playlist",
   "music.title": "My playlist",
   "music.close": "Close playlist",
@@ -2186,15 +2142,14 @@
 <script type="module">
 // Data and math live in /lib/height.js (shared with the share card and link previews).
 import {
-  COUNTRIES, STATE_MALE_MEAN,
+  COUNTRIES,
   computeResult, parseCode, pdf, sameBandMass, populationEstimate, comparisonPoints,
-  fmtFtIn, duelVerdict, targetHeight, MPH_RANGE_CM, getDist, withThe, STATE_CODES,
+  fmtFtIn, duelVerdict, targetHeight, MPH_RANGE_CM, getDist, withThe,
 } from '/lib/height.js';
 import { HEIGHT_1896, HEIGHT_1896_WORLD, rank1896 } from '/lib/history.js';
 
 let currentGender = 'male';
 let currentCountry = 'in'; // 'w' (World) or a lowercase ISO-2 code from COUNTRIES
-let currentState = '';
 let lastResult = null;
 let duelFriend = null; // the challenger's computeResult(), when this visit is a duel
 let pmReady = false;   // the parent-height predictor is wired up
@@ -2290,10 +2245,9 @@ function countryName(cc) {
   } catch (e) {}
   return c.name;
 }
-const stateName = s => { const k = 'state.' + STATE_CODES[s]; return DICT[k] ?? EN[k] ?? s; };
 // the place as it goes into a sentence ("the Netherlands" in English)
 const regionText = cc => (lang === 'en' ? withThe(COUNTRIES[cc].name) : countryName(cc));
-const placeOf = r => (r.state ? stateName(r.state) : regionText(r.country));
+const placeOf = r => regionText(r.country);
 
 // result wording (English API strings in lib/height.js stay as they are; the page builds its own from the parts)
 const TIER_KEYS = { 'Legend panel': 'tier.legend', 'Final-boss height': 'tier.boss', 'Tall arc': 'tier.tall',
@@ -2429,13 +2383,11 @@ genderSeg.querySelectorAll('button').forEach(btn => {
   });
 });
 
-// ---- region: "Compare with" (World or a country) + India's states ----
+// ---- region: "Compare with" (World or a country) ----
 const countrySelect = document.getElementById('countrySelect');
-const stateSelect = document.getElementById('stateSelect');
-const stateField = document.getElementById('stateField');
 let regionTouched = false; // the user picked something, so a late geo answer must not override it
 
-// World first, then every country sorted by its name in the current language; India's states likewise
+// World first, then every country sorted by its name in the current language
 function buildRegionOptions() {
   const coll = new Intl.Collator(lang);
   countrySelect.replaceChildren();
@@ -2452,24 +2404,13 @@ function buildRegionOptions() {
     group.appendChild(o);
   });
   countrySelect.appendChild(group);
-  while (stateSelect.options.length > 1) stateSelect.remove(1); // keep "National"
-  Object.keys(STATE_MALE_MEAN).map(s => [s, stateName(s)]).sort((a, b) => coll.compare(a[1], b[1])).forEach(([s, name]) => { // both sexes share the same state list
-    const o = document.createElement('option');
-    o.value = s;
-    o.textContent = name;
-    stateSelect.appendChild(o);
-  });
   countrySelect.value = currentCountry;
-  stateSelect.value = currentState;
 }
 buildRegionOptions();
 
 function setRegion(cc) {
   currentCountry = cc === 'w' || COUNTRIES[cc] ? cc : 'in';
   countrySelect.value = currentCountry;
-  if (currentCountry !== 'in') currentState = '';
-  stateField.hidden = currentCountry !== 'in';
-  stateSelect.value = currentState;
   if (pmReady) renderPredict();
   if (mapReady) updateMapSel();
 }
@@ -2479,7 +2420,6 @@ countrySelect.addEventListener('change', e => {
   setRegion(e.target.value);
   try { localStorage.setItem('heightRegion', currentCountry); } catch (err) {}
 });
-stateSelect.addEventListener('change', e => { currentState = e.target.value; if (pmReady) renderPredict(); });
 
 // Pick a starting region: last choice > visitor's country (edge geo) > browser language > India. Never blocks the page.
 async function initRegion() {
@@ -2585,7 +2525,7 @@ function formatPct(value) {
 }
  
 function reveal() {
-  const r = computeResult({ height: getHeightCm(), gender: currentGender, country: currentCountry, state: currentState });
+  const r = computeResult({ height: getHeightCm(), gender: currentGender, country: currentCountry });
   if (!r) return;
   r.pairMass = sameBandMass(r.dist); // once per reveal; the crowd slider reuses it
   lastResult = r;
@@ -2626,7 +2566,7 @@ function renderResult(animate) {
 
   // bars: density of the selected group's distribution at each mark
   const barTag = p => {
-    const name = p.state ? stateName(p.state) : p.cc ? countryName(p.cc) : '';
+    const name = p.cc ? countryName(p.cc) : '';
     switch (p.kind) {
       case 'you': return t('bar.you');
       case 'world': return t('bar.worldAvg');
@@ -2659,15 +2599,15 @@ function renderResult(animate) {
     countUp(valEl, { to: target, duration: 600, delay: rowDelay, render: v => { valEl.textContent = fmtInt(Math.round(v)); } });
   });
  
-  // ---- population estimate: ±1cm band x (country population x ~35% per sex); a state shows India-wide ----
+  // ---- population estimate: ±1cm band x (country population x ~35% per sex) ----
   const pe = populationEstimate(r);
   if (popN._cu) popN._cu.cancel();
   popN.dataset.final = fmtCount(pe.count, pe.indian);
   popN.textContent = popN.dataset.final;
   const popSpan = document.createElement('span');
-  popSpan.textContent = r.country === 'w' ? t('pop.within.world') : t('pop.within.in', { region: regionText(r.state ? 'in' : r.country) });
+  popSpan.textContent = r.country === 'w' ? t('pop.within.world') : t('pop.within.in', { region: regionText(r.country) });
   popN.appendChild(popSpan);
-  document.getElementById('popNote').textContent = r.state ? t('pop.noteState', { state: stateName(r.state) }) : t('pop.note');
+  document.getElementById('popNote').textContent = t('pop.note');
   const popCard = popN.closest('.pop-card');
   if (animate && popCard.classList.contains('in-view')) animatePopCount();
   updateCrowdScene(animate, !animate);
@@ -3004,12 +2944,11 @@ async function challengeFriend() {
   setShareStatus(url);
 }
 
-// Put a parsed spec ({ height, gender, country, state }) into the form.
-function applySpec({ height, gender, country, state }) {
+// Put a parsed spec ({ height, gender, country }) into the form.
+function applySpec({ height, gender, country }) {
   currentGender = gender;
   setGenderUI(gender);
   setMapGender(gender);
-  currentState = STATE_MALE_MEAN[state] ? state : '';
   setRegion(country);
   slider.value = Math.round(height);
   renderHeightReadout();
@@ -3041,14 +2980,13 @@ function loadSharedResult() {
     spec = parsed;
   } else {
     const c = (params.get('c') || 'in').toLowerCase();
-    spec = { height: Number(params.get('h')), gender: params.get('g'), country: c === 'w' || COUNTRIES[c] ? c : 'in', state: params.get('s') || '' };
+    spec = { height: Number(params.get('h')), gender: params.get('g'), country: c === 'w' || COUNTRIES[c] ? c : 'in' };
   }
   const { height, gender } = spec;
   if (!height || height < SLIDER_MIN || height > SLIDER_MAX || (gender !== 'male' && gender !== 'female')) return false;
 
   if (params.has('duel')) { // challenge: show the banner, preselect their region, let the visitor enter their own height
-    duelFriend = computeResult({ ...spec, state: STATE_MALE_MEAN[spec.state] ? spec.state : '' });
-    currentState = duelFriend.state;
+    duelFriend = computeResult(spec);
     setRegion(duelFriend.country);
     showDuelBanner(duelFriend);
     return true;
@@ -3083,7 +3021,7 @@ function renderPredict() {
   document.getElementById('pmTargetAlt').textContent = heightUnit === 'ft' ? cm(p.target) : fmtFtIn(p.target);
   document.getElementById('pmRange').textContent =
     t('g.pred.range', { lo: fmt1f(p.low), hi: fmt1f(p.high), lof: fmtFtIn(p.low), hif: fmtFtIn(p.high) });
-  const r = computeResult({ height: p.target, gender: pmSex, country: currentCountry, state: currentState });
+  const r = computeResult({ height: p.target, gender: pmSex, country: currentCountry });
   document.getElementById('pmRank').textContent = r
     ? t('g.pred.rank', { sentence: lowerFirst(sentenceText(r)) })
     : '';
@@ -3105,7 +3043,7 @@ renderPredict();
 function renderThen(r, animate) {
   const panel = document.getElementById('thenPanel');
   const world = r.country === 'w';
-  const p = rank1896(r.height, r.gender, r.country); // an India state ranks against India
+  const p = rank1896(r.height, r.gender, r.country); 
   const k = r.gender === 'male' ? 'm' : 'f';
   const then = world ? HEIGHT_1896_WORLD[k] : (HEIGHT_1896[r.country] || {})[k];
   if (p == null || !isFinite(then)) { panel.hidden = true; return; }
@@ -3113,7 +3051,7 @@ function renderThen(r, animate) {
   const taller = p >= 50;
   const share = taller ? p : 100 - p;
   const shareText = share >= 99.95 ? '>' + pctFmt(99.9, 1) : pctFmt(+share.toFixed(1), +share.toFixed(1) % 1 ? 1 : 0);
-  const region = world ? null : regionText(r.country); // a state ranks against India
+  const region = world ? null : regionText(r.country); 
   const audience = audienceOf(r.gender, region);
 
   const line = document.getElementById('thenLine');
